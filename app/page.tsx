@@ -1,5 +1,7 @@
 "use client";
 
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+
 import MainLayout from "@/components/layout/MainLayout";
 import DashboardGrid from "@/components/dashboard/DashboardGrid";
 
@@ -26,75 +28,77 @@ import EndDayButton from "@/components/reports/EndDayButton";
 
 export default function Home() {
   return (
-    <MainLayout>
-      <TodayFocus
-        totalTasks={10}
-        completedTasks={5}
-        studyMinutes={120}
-      />
+    <ProtectedRoute>
+      <MainLayout>
+        <TodayFocus
+          totalTasks={10}
+          completedTasks={5}
+          studyMinutes={120}
+        />
 
-      <DashboardGrid
-        left={
-          <>
-            <StatsCards
-              total={10}
-              completed={5}
-              pending={5}
-            />
+        <DashboardGrid
+          left={
+            <>
+              <StatsCards
+                total={10}
+                completed={5}
+                pending={5}
+              />
 
-            <ProgressBar
-              completed={5}
-              total={10}
-            />
+              <ProgressBar
+                completed={5}
+                total={10}
+              />
 
-            <SubjectProgress
-              physics={70}
-              chemistry={50}
-              maths={90}
-            />
+              <SubjectProgress
+                physics={70}
+                chemistry={50}
+                maths={90}
+              />
 
-            <TaskList
-              tasks={[]}
-              onToggle={() => {}}
-              onDelete={() => {}}
-            />
+              <TaskList
+                tasks={[]}
+                onToggle={() => {}}
+                onDelete={() => {}}
+              />
 
-            <StudyCalendar />
+              <StudyCalendar />
 
-            <AnalyticsDashboard />
+              <AnalyticsDashboard />
 
-            <DailyReportCard />
-          </>
-        }
-        right={
-          <>
-            <StreakCard />
+              <DailyReportCard />
+            </>
+          }
+          right={
+            <>
+              <StreakCard />
 
-            <PomodoroTimer />
+              <PomodoroTimer />
 
-            <QuickActions />
+              <QuickActions />
 
-            <DailyGoal
-              completed={5}
-              target={10}
-            />
+              <DailyGoal
+                completed={5}
+                target={10}
+              />
 
-            <WeeklyProgress
-              hours={[6, 7, 5, 8, 4, 9, 6]}
-            />
+              <WeeklyProgress
+                hours={[6, 7, 5, 8, 4, 9, 6]}
+              />
 
-            <TodaysRevisions />
+              <TodaysRevisions />
 
-            <UpcomingTests />
+              <UpcomingTests />
 
-            <AddTask
-              onAdd={() => {}}
-            />
+              <AddTask
+                onAdd={() => {}}
+              />
 
-            <EndDayButton />
-          </>
-        }
-      />
-    </MainLayout>
+              <EndDayButton />
+            </>
+          }
+        />
+      </MainLayout>
+    </ProtectedRoute>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Chapter } from "@/types/chapter";
+import { Chapter } from "@/types/chapters";
 
 interface AddChapterProps {
   onAdd: (chapter: Chapter) => void;
@@ -18,21 +18,18 @@ export default function AddChapter({
 
   function handleAdd() {
     if (!chapter.trim()) return;
-
-    const data: Chapter = {
-      id: crypto.randomUUID(),
-      subject,
-      chapter,
-      status: "Not Started",
-      completion: 0,
-      questionsSolved: 0,
-      questionsTarget: 0,
-      revisionCount: 0,
-      lastRevision: "",
-      notes: "",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
+const data: Chapter = {
+  id: crypto.randomUUID(),
+  subject,
+  name: chapter,
+  totalTopics: 0,
+  completedTopics: 0,
+  status: "Not Started",
+  mastery: 0,
+  notes: "",
+  createdAt: new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+};
 
     onAdd(data);
 
@@ -43,7 +40,7 @@ export default function AddChapter({
     <div className="bg-white rounded-xl shadow-md p-6 space-y-4">
 
       <h2 className="text-2xl font-bold">
-        ➕ Add Chapter
+  
       </h2>
 
       <select

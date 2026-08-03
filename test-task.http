@@ -1,0 +1,12 @@
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete NLM Exercise 1",
+  "subject": "Physics",
+  "chapter": "Newton's Laws of Motion",
+  "priority": "High",
+  "status": "Pending",
+  "dueDate": "2026-08-05",
+  "userId": "6a70369869e02f0e9284d161"
+}

@@ -1,77 +1,45 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Task } from "../types/task";
+import { taskService, TaskPayload } from "@/services/taskService";
 
-const STORAGE_KEY = "study-os-tasks";
+export interface Task extends TaskPayload {
+  _id: string;
+  userId?: string;
+}
 
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      setTasks(JSON.parse(saved));
+  async function fetchTasks() {
+    try {
+      const data = await taskService.getTasks();
+      setTasks(data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
     }
-  }, []);
+  }
+
+  async function createTask(task: TaskPayload) {
+    try {
+      await taskService.createTask(task);
+      await fetchTasks();
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks]);
-
-  function addTask(
-    date: string,
-    subject: "Physics" | "Chemistry" | "Maths",
-    chapter: string,
-    topic: string,
-    material: string,
-    questionNumbers: string,
-    priority: "High" | "Medium" | "Low",
-    estimatedTime: number,
-    notes: string
-  ) {
-    const task: Task = {
-      id: crypto.randomUUID(),
-      date,
-      subject,
-      chapter,
-      topic,
-      material,
-      questionNumbers,
-      priority,
-      estimatedTime,
-      actualTime: 0,
-      completed: false,
-      notes,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    setTasks((prev) => [...prev, task]);
-  }
-
-  function toggleTask(id: string) {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              completed: !task.completed,
-              updatedAt: new Date().toISOString(),
-            }
-          : task
-      )
-    );
-  }
-
-  function deleteTask(id: string) {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
-  }
+    fetchTasks();
+  }, []);
 
   return {
     tasks,
-    addTask,
-    toggleTask,
-    deleteTask,
+    loading,
+    fetchTasks,
+    createTask,
   };
 }
