@@ -1,47 +1,47 @@
 "use client";
 
-import Card from "@/components/common/Card";
+import { useReports } from "@/hooks/useReports";
 
 export default function ReportSummary() {
-  const cards = [
-    {
-      title: "Study Hours",
-      value: "42 hrs",
-      color: "text-blue-600",
-    },
-    {
-      title: "Tasks Completed",
-      value: "156",
-      color: "text-green-600",
-    },
-    {
-      title: "Productivity",
-      value: "87%",
-      color: "text-purple-600",
-    },
-    {
-      title: "Streak",
-      value: "12 Days",
-      color: "text-orange-600",
-    },
-  ];
+  const { report } = useReports();
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="bg-white rounded-2xl shadow-lg border p-6">
 
-      {cards.map((card) => (
-        <Card key={card.title}>
-          <p className="text-gray-500">
-            {card.title}
-          </p>
+      <h2 className="text-2xl font-bold mb-6">
+        📄 Study Report
+      </h2>
 
-          <h2
-            className={`text-3xl font-bold mt-2 ${card.color}`}
-          >
-            {card.value}
-          </h2>
-        </Card>
-      ))}
+      <div className="grid md:grid-cols-2 gap-5">
+
+        <div>
+          <p><strong>Date:</strong> {report.date}</p>
+          <p><strong>Study Time:</strong> {report.studyMinutes} min</p>
+          <p><strong>Productivity:</strong> {report.productivity}%</p>
+          <p><strong>Study Streak:</strong> {report.studyStreak} days</p>
+        </div>
+
+        <div>
+          <p><strong>Tasks:</strong> {report.completedTasks}/{report.totalTasks}</p>
+          <p><strong>Tests:</strong> {report.completedTests}/{report.totalTests}</p>
+          <p><strong>Revisions:</strong> {report.completedRevisions}/{report.totalRevisions}</p>
+        </div>
+
+      </div>
+
+      <div className="mt-6 border-t pt-4">
+
+        <p>
+          <strong>Strongest Subject:</strong>{" "}
+          {report.strongestSubject}
+        </p>
+
+        <p className="mt-2">
+          <strong>Weakest Subject:</strong>{" "}
+          {report.weakestSubject}
+        </p>
+
+      </div>
 
     </div>
   );

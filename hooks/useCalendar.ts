@@ -1,21 +1,53 @@
 "use client";
 
-import { DailyRecord } from "@/types/dailyRecord";
+import { useMemo, useState } from "react";
+
+import {
+  getCalendarDays,
+  nextMonth,
+  previousMonth,
+} from "@/utils/calendar";
 
 export function useCalendar() {
-  const getRecord = (date: string): DailyRecord | undefined => {
-    if (typeof window === "undefined") return undefined;
+  const [currentMonth, setCurrentMonth] =
+    useState(new Date());
 
-    const data = localStorage.getItem("daily-records");
+  const [selectedDate, setSelectedDate] =
+    useState<Date | null>(new Date());
 
-    if (!data) return undefined;
+  const days = useMemo(
+    () => getCalendarDays(currentMonth),
+    [currentMonth]
+  );
 
-    const records: DailyRecord[] = JSON.parse(data);
+  function goToNextMonth() {
+    setCurrentMonth(
+      nextMonth(currentMonth)
+    );
+  }
 
-    return records.find((r) => r.date === date);
-  };
+  function goToPreviousMonth() {
+    setCurrentMonth(
+      previousMonth(currentMonth)
+    );
+  }
+
+  function goToToday() {
+    const today = new Date();
+
+    setCurrentMonth(today);
+    setSelectedDate(today);
+  }
 
   return {
-    getRecord,
+    currentMonth,
+    selectedDate,
+    days,
+
+    setSelectedDate,
+
+    goToNextMonth,
+    goToPreviousMonth,
+    goToToday,
   };
 }

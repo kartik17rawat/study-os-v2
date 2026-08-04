@@ -5,9 +5,11 @@ import {
   useContext,
   useEffect,
   useState,
+  useCallback,
+  useMemo,
 } from "react";
 
-interface User {
+export interface User {
   id: string;
   name: string;
   email: string;
@@ -17,91 +19,83 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   loading: boolean;
+  isAuthenticated: boolean;
   login: (token: string, user: User) => void;
   logout: () => void;
 }
 
-const AuthContext =
-  createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType | undefined>(
+  undefined
+);
 
 export function AuthProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [user, setUser] =
-    useState<User | null>(null);
-
-  const [token, setToken] =
-    useState<string | null>(null);
-
-  const [loading, setLoading] =
-    useState(true);
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const savedToken =
-      localStorage.getItem("studyos_token");
+    try {
+      const savedToken = localStorage.getItem("studyos_token");
+      const savedUser = localStorage.getItem("studyos_user");
 
-    const savedUser =
-      localStorage.getItem("studyos_user");
+      if (savedToken && savedUser) {
+        setToken(savedToken);
+        setUser(JSON.parse(savedUser));
+      }
+    } catch (error) {
+      console.error("Failed to restore auth:", error);
 
-    if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      localStorage.removeItem("studyos_token");
+      localStorage.removeItem("studyos_user");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }, []);
 
-  function login(
-    token: string,
-    user: User
-  ) {
-    localStorage.setItem(
-      "studyos_token",
-      token
-    );
-
+  const login = useCallback((jwt: string, loggedInUser: User) => {
+    localStorage.setItem("studyos_token", jwt);
     localStorage.setItem(
       "studyos_user",
-      JSON.stringify(user)
+      JSON.stringify(loggedInUser)
     );
 
-    setToken(token);
-    setUser(user);
-  }
+    setToken(jwt);
+    setUser(loggedInUser);
+  }, []);
 
-  function logout() {
-    localStorage.removeItem(
-      "studyos_token"
-    );
-
-    localStorage.removeItem(
-      "studyos_user"
-    );
+  const logout = useCallback(() => {
+    localStorage.removeItem("studyos_token");
+    localStorage.removeItem("studyos_user");
 
     setToken(null);
     setUser(null);
-  }
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      user,
+      token,
+      loading,
+      isAuthenticated: !!token,
+      login,
+      logout,
+    }),
+    [user, token, loading, login, logout]
+  );
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        loading,
-        login,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  const context =
-    useContext(AuthContext);
+  const context = useContext(AuthContext);
 
   if (!context) {
     throw new Error(

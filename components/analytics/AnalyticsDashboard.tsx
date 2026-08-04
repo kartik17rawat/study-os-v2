@@ -1,106 +1,83 @@
 "use client";
 
-import Card from "@/components/common/Card";
+import AnalyticsCards from "./AnalyticsCards";
+import StudyHoursChart from "./StudyHoursChart";
+import SubjectChart from "./SubjectChart";
+import TestPerformanceChart from "./TestPerformanceChart";
+import RevisionChart from "./RevisionChart";
+import HeatMap from "./HeatMap";
+import WeakTopics from "./WeakTopics";
+
+import { useAnalyticsDashboard } from "@/hooks/useAnalyticsDashboard";
 
 export default function AnalyticsDashboard() {
-  const stats = [
-    {
-      title: "Study Hours",
-      value: "42 hrs",
-      color: "text-blue-600",
-    },
-    {
-      title: "Tasks Completed",
-      value: "156",
-      color: "text-green-600",
-    },
-    {
-      title: "Productivity",
-      value: "87%",
-      color: "text-purple-600",
-    },
-    {
-      title: "Current Streak",
-      value: "12 Days",
-      color: "text-orange-600",
-    },
-  ];
+  const {
+    analytics,
+    loading,
+    tests,
+    revisions,
+  } = useAnalyticsDashboard();
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-xl shadow p-8 text-center">
+        <h2 className="text-2xl font-bold">
+          Loading Analytics...
+        </h2>
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
 
-      <Card title="Analytics Dashboard">
+      <AnalyticsCards
+        analytics={analytics}
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid lg:grid-cols-2 gap-8">
 
-          {stats.map((item) => (
-            <div
-              key={item.title}
-              className="rounded-xl border p-5 bg-white"
-            >
-              <p className="text-gray-500 text-sm">
-                {item.title}
-              </p>
+        <StudyHoursChart
+          weeklyStudyHours={
+            analytics.weeklyStudyHours
+          }
+        />
 
-              <h2
-                className={`text-3xl font-bold mt-2 ${item.color}`}
-              >
-                {item.value}
-              </h2>
-            </div>
-          ))}
+        <SubjectChart
+          subjectStats={
+            analytics.subjectStats
+          }
+        />
 
-        </div>
+      </div>
 
-      </Card>
+      <div className="grid lg:grid-cols-2 gap-8">
 
-      <Card title="Weekly Performance">
+        <TestPerformanceChart
+          tests={tests}
+        />
 
-        <div className="h-56 flex items-center justify-center text-gray-500">
+        <RevisionChart
+          revisions={revisions}
+        />
 
-          Weekly Study Chart (Coming Soon)
+      </div>
 
-        </div>
+      <div className="grid lg:grid-cols-2 gap-8">
 
-      </Card>
+        <HeatMap
+          weeklyStudyHours={
+            analytics.weeklyStudyHours
+          }
+        />
 
-      <Card title="Subject Analysis">
+        <WeakTopics
+          weakTopics={
+            analytics.weakTopics
+          }
+        />
 
-        <div className="grid grid-cols-3 gap-4">
-
-          <div className="rounded-lg bg-blue-50 p-4 text-center">
-            <p className="text-sm text-gray-600">
-              Physics
-            </p>
-
-            <h3 className="text-2xl font-bold text-blue-600">
-              82%
-            </h3>
-          </div>
-
-          <div className="rounded-lg bg-green-50 p-4 text-center">
-            <p className="text-sm text-gray-600">
-              Chemistry
-            </p>
-
-            <h3 className="text-2xl font-bold text-green-600">
-              78%
-            </h3>
-          </div>
-
-          <div className="rounded-lg bg-purple-50 p-4 text-center">
-            <p className="text-sm text-gray-600">
-              Maths
-            </p>
-
-            <h3 className="text-2xl font-bold text-purple-600">
-              91%
-            </h3>
-          </div>
-
-        </div>
-
-      </Card>
+      </div>
 
     </div>
   );

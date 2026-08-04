@@ -1,78 +1,100 @@
 "use client";
-import TestHeader from "./TestHeader";
-import TestStats from "./TestStats";
-import TestEditor from "./TestEditor";
-import TestList from "./TestList";
-import TestFilters from "./TestFilters";
-import TestSearch from "./TestSearch";
-import TestAnalytics from "./TestAnalytics";
-import TestCalendar from "./TestCalendar";
-import TestSummary from "./TestSummary";
-import TestHistory from "./TestHistory";
 
+import AddTest from "./AddTest";
+import TestList from "./TestList";
 import { useTests } from "@/hooks/useTests";
 
 export default function TestDashboard() {
-
   const {
-    filtered,
-    stats,
-    filter,
-    setFilter,
-    addTest,
+    tests,
+    loading,
+    createTest,
+    updateTest,
     deleteTest,
   } = useTests();
 
+  const totalTests = tests.length;
+
+  const analyzedTests = tests.filter(
+    (test) => test.status === "Analyzed"
+  ).length;
+
+  const pendingTests = tests.filter(
+    (test) => test.status === "Pending Analysis"
+  ).length;
+
+  const averageScore =
+    totalTests === 0
+      ? 0
+      : Math.round(
+          tests.reduce(
+            (sum, test) =>
+              sum +
+              (test.obtainedMarks /
+                test.totalMarks) *
+                100,
+            0
+          ) / totalTests
+        );
+
   return (
+    <div className="space-y-8">
 
-    <div className="space-y-6">
+      <div className="grid md:grid-cols-4 gap-5">
 
-      <TestHeader />
+        <div className="bg-white rounded-xl shadow p-5">
+          <p className="text-gray-500">
+            Total Tests
+          </p>
 
-      <TestStats
-        stats={stats}
+          <h2 className="text-4xl font-bold text-blue-600">
+            {totalTests}
+          </h2>
+        </div>
+
+        <div className="bg-white rounded-xl shadow p-5">
+          <p className="text-gray-500">
+            Analyzed
+          </p>
+
+          <h2 className="text-4xl font-bold text-green-600">
+            {analyzedTests}
+          </h2>
+        </div>
+
+        <div className="bg-white rounded-xl shadow p-5">
+          <p className="text-gray-500">
+            Pending
+          </p>
+
+          <h2 className="text-4xl font-bold text-orange-600">
+            {pendingTests}
+          </h2>
+        </div>
+
+        <div className="bg-white rounded-xl shadow p-5">
+          <p className="text-gray-500">
+            Avg Score
+          </p>
+
+          <h2 className="text-4xl font-bold text-purple-600">
+            {averageScore}%
+          </h2>
+        </div>
+
+      </div>
+
+      <AddTest
+        onAdd={createTest}
       />
-
-      <TestAnalytics
-        average={stats.average}
-        highest={stats.highest}
-      />
-
-      <TestSummary
-        total={stats.total}
-        completed={stats.completed}
-      />
-
-      <TestSearch
-        value={filter.search}
-        onChange={(search) =>
-          setFilter({
-            ...filter,
-            search,
-          })
-        }
-      />
-
-      <TestFilters
-        filter={filter}
-        onChange={setFilter}
-      />
-
-      <TestEditor
-        onSave={addTest}
-      />
-
-      <TestCalendar />
-
-      <TestHistory />
 
       <TestList
-        tests={filtered}
-        onDelete={deleteTest}
+        tests={tests}
+        loading={loading}
+        updateTest={updateTest}
+        deleteTest={deleteTest}
       />
 
     </div>
-
   );
-
 }

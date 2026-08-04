@@ -23,3 +23,8 @@ export interface MonthlyStudy {
   month: string;
   hours: number;
 }
+export interface WeeklyAnalytics {
+  labels: string[];
+  studyHours: number[];
+  completedTasks: number[];
+}

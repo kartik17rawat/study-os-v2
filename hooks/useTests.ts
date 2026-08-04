@@ -1,80 +1,75 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Test, TestFilter } from "@/types/tests";
-import { calculateTestStats } from "@/utils/tests";
-import { loadTests, saveTests } from "@/utils/testStorage";
+import { useEffect, useState } from "react";
+
+import { testService } from "@/services/testService";
+import { Test, TestPayload } from "@/types/test";
+
+import { useAuth } from "@/context/AuthContext";
 
 export function useTests() {
+  const { token } = useAuth();
 
   const [tests, setTests] = useState<Test[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const [filter, setFilter] =
-    useState<TestFilter>({
-      search: "",
-      subject: "",
-      type: "",
-    });
+  async function fetchTests() {
+    if (!token) {
+      setTests([]);
+      setLoading(false);
+      return;
+    }
 
-  useEffect(() => {
-    setTests(loadTests());
-  }, []);
-
-  useEffect(() => {
-    saveTests(tests);
-  }, [tests]);
-
-  function addTest(test: Test) {
-    setTests(prev => [...prev, test]);
+    try {
+      const data = await testService.getTests();
+      setTests(data);
+    } catch (error) {
+      console.error("Fetch Tests Error:", error);
+    } finally {
+      setLoading(false);
+    }
   }
 
-  function deleteTest(id: string) {
-    setTests(prev =>
-      prev.filter(t => t.id !== id)
-    );
+  async function createTest(test: TestPayload) {
+    try {
+      await testService.createTest(test);
+      await fetchTests();
+    } catch (error) {
+      console.error("Create Test Error:", error);
+    }
   }
 
-  const filtered = useMemo(() => {
+  async function updateTest(
+    id: string,
+    test: Partial<TestPayload>
+  ) {
+    try {
+      await testService.updateTest(id, test);
+      await fetchTests();
+    } catch (error) {
+      console.error("Update Test Error:", error);
+    }
+  }
 
-    return tests.filter(test => {
+  async function deleteTest(id: string) {
+    try {
+      await testService.deleteTest(id);
+      await fetchTests();
+    } catch (error) {
+      console.error("Delete Test Error:", error);
+    }
+  }
 
-      if (
-        filter.search &&
-        !test.title
-          .toLowerCase()
-          .includes(filter.search.toLowerCase())
-      )
-        return false;
-
-      if (
-        filter.subject &&
-        test.subject !== filter.subject
-      )
-        return false;
-
-      if (
-        filter.type &&
-        test.type !== filter.type
-      )
-        return false;
-
-      return true;
-
-    });
-
-  }, [tests, filter]);
-
-  const stats =
-    calculateTestStats(tests);
+  useEffect(() => {
+    fetchTests();
+  }, [token]);
 
   return {
     tests,
-    filtered,
-    stats,
-    filter,
-    setFilter,
-    addTest,
+    loading,
+    fetchTests,
+    createTest,
+    updateTest,
     deleteTest,
   };
-
 }

@@ -1,42 +1,51 @@
 "use client";
 
 import { useMemo } from "react";
-import { load } from "@/utils/storage";
-import { STORAGE_KEYS } from "@/utils/constants";
-import { DashboardStats } from "@/types/dashboard";
+
+import { useTasks } from "@/hooks/useTasks";
+import { useTests } from "@/hooks/useTests";
+import { useRevisions } from "@/hooks/useRevisions";
+
+import { buildDashboard } from "@/utils/dashboard";
 
 export function useDashboard() {
-  const planner = load<any[]>(STORAGE_KEYS.planner, []);
-  const revision = load<any[]>(STORAGE_KEYS.revision, []);
-  const tests = load<any[]>(STORAGE_KEYS.tests, []);
-  const chapters = load<any[]>(STORAGE_KEYS.chapters, []);
+  const {
+    tasks,
+    loading: tasksLoading,
+  } = useTasks();
 
-  const stats = useMemo<DashboardStats>(() => ({
-    totalTasks: planner.length,
-    completedTasks: planner.filter(t => t.completed).length,
-    pendingTasks: planner.filter(t => !t.completed).length,
+  const {
+    tests,
+    loading: testsLoading,
+  } = useTests();
 
-    totalRevisions: revision.length,
-    completedRevisions: revision.filter(r => r.completed).length,
+  const {
+    revisions,
+    loading: revisionsLoading,
+  } = useRevisions();
 
-    totalTests: tests.length,
-    averageTestScore:
-      tests.length === 0
-        ? 0
-        : Math.round(
-            tests.reduce(
-              (sum, t) => sum + (t.percentage ?? 0),
-              0
-            ) / tests.length
-          ),
+  const dashboard = useMemo(() => {
+    return buildDashboard(
+      tasks,
+      tests,
+      revisions
+    );
+  }, [
+    tasks,
+    tests,
+    revisions,
+  ]);
 
-    totalChapters: chapters.length,
-    completedChapters: chapters.filter(c => c.completed).length,
+  return {
+    dashboard,
 
-    studyHours: 0,
-    streak: 0,
-    productivity: 0,
-  }), [planner, revision, tests, chapters]);
+    loading:
+      tasksLoading ||
+      testsLoading ||
+      revisionsLoading,
 
-  return { stats };
+    tasks,
+    tests,
+    revisions,
+  };
 }

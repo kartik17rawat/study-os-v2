@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginForm() {
   const router = useRouter();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -12,6 +14,11 @@ export default function LoginForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
+    if (!email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
 
     setLoading(true);
 
@@ -34,13 +41,14 @@ export default function LoginForm() {
         return;
       }
 
-      localStorage.setItem("studyos_token", data.token);
-      localStorage.setItem("studyos_user", JSON.stringify(data.user));
+      // Store user in AuthContext
+      login(data.token, data.user);
 
       alert("Login Successful!");
 
       router.push("/");
-    } catch {
+    } catch (error) {
+      console.error(error);
       alert("Something went wrong");
     } finally {
       setLoading(false);
@@ -73,8 +81,9 @@ export default function LoginForm() {
       />
 
       <button
+        type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 text-white rounded-lg py-3 hover:bg-blue-700"
+        className="w-full bg-blue-600 text-white rounded-lg py-3 hover:bg-blue-700 disabled:bg-gray-400"
       >
         {loading ? "Logging in..." : "Login"}
       </button>

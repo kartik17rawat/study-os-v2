@@ -42,4 +42,34 @@ export const taskService = {
 
     return res.json();
   },
+
+  async updateTask(
+    id: string,
+    task: Partial<TaskPayload>
+  ) {
+    const res = await fetch(`/api/tasks/${id}`, {
+      method: "PUT",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(task),
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to update task");
+    }
+
+    return res.json();
+  },
+
+  async deleteTask(id: string) {
+    const res = await fetch(`/api/tasks/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to delete task");
+    }
+
+    return res.json();
+  },
 };

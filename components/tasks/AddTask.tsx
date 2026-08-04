@@ -1,78 +1,91 @@
 "use client";
 
 import { useState } from "react";
+import { TaskPayload } from "@/services/taskService";
 
 interface AddTaskProps {
-  onAdd: (
-    date: string,
-    subject: "Physics" | "Chemistry" | "Maths",
-    chapter: string,
-    topic: string,
-    material: string,
-    questionNumbers: string,
-    priority: "High" | "Medium" | "Low",
-    estimatedTime: number,
-    notes: string
-  ) => void;
+  onAdd: (task: TaskPayload) => Promise<void>;
 }
 
-export default function AddTask({ onAdd }: AddTaskProps) {
+export default function AddTask({
+  onAdd,
+}: AddTaskProps) {
   const today = new Date().toISOString().split("T")[0];
 
-  const [date, setDate] = useState(today);
+  const [title, setTitle] = useState("");
   const [subject, setSubject] = useState<
     "Physics" | "Chemistry" | "Maths"
   >("Physics");
+
   const [chapter, setChapter] = useState("");
-  const [topic, setTopic] = useState("");
-  const [material, setMaterial] = useState("");
-  const [questionNumbers, setQuestionNumbers] = useState("");
+
   const [priority, setPriority] = useState<
-    "High" | "Medium" | "Low"
+    "Low" | "Medium" | "High"
   >("Medium");
-  const [estimatedTime, setEstimatedTime] = useState(60);
-  const [notes, setNotes] = useState("");
 
-  function submit() {
-    if (!chapter.trim() || !topic.trim()) return;
+  const [dueDate, setDueDate] = useState(today);
 
-    onAdd(
-      date,
-      subject,
-      chapter,
-      topic,
-      material,
-      questionNumbers,
-      priority,
-      estimatedTime,
-      notes
-    );
+  const [loading, setLoading] = useState(false);
 
-    setChapter("");
-    setTopic("");
-    setMaterial("");
-    setQuestionNumbers("");
-    setEstimatedTime(60);
-    setNotes("");
-    setPriority("Medium");
+  async function handleSubmit() {
+    if (!title.trim()) {
+      alert("Please enter task title");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await onAdd({
+        title,
+        subject,
+        chapter,
+        priority,
+        status: "Pending",
+        dueDate,
+      });
+
+      setTitle("");
+      setSubject("Physics");
+      setChapter("");
+      setPriority("Medium");
+      setDueDate(today);
+
+      alert("Task Added Successfully");
+    } catch (error) {
+      console.error(error);
+      alert("Failed to add task");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
-    <div className="bg-white rounded-xl shadow p-5 space-y-3">
+    <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
+
+      <h2 className="text-2xl font-bold">
+        ➕ Add Task
+      </h2>
 
       <input
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-        className="border p-3 rounded w-full"
+        type="text"
+        placeholder="Task Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        className="border rounded-lg p-3 w-full"
       />
 
       <select
         value={subject}
         onChange={(e) =>
-          setSubject(e.target.value as any)
+          setSubject(
+            e.target.value as
+              | "Physics"
+              | "Chemistry"
+              | "Maths"
+          )
         }
-        className="border p-3 rounded w-full"
+        className="border rounded-lg p-3 w-full"
       >
         <option>Physics</option>
         <option>Chemistry</option>
@@ -80,39 +93,26 @@ export default function AddTask({ onAdd }: AddTaskProps) {
       </select>
 
       <input
+        type="text"
         placeholder="Chapter"
         value={chapter}
-        onChange={(e) => setChapter(e.target.value)}
-        className="border p-3 rounded w-full"
-      />
-
-      <input
-        placeholder="Topic"
-        value={topic}
-        onChange={(e) => setTopic(e.target.value)}
-        className="border p-3 rounded w-full"
-      />
-
-      <input
-        placeholder="Material (Allen / NCERT)"
-        value={material}
-        onChange={(e) => setMaterial(e.target.value)}
-        className="border p-3 rounded w-full"
-      />
-
-      <input
-        placeholder="Question Numbers"
-        value={questionNumbers}
-        onChange={(e) => setQuestionNumbers(e.target.value)}
-        className="border p-3 rounded w-full"
+        onChange={(e) =>
+          setChapter(e.target.value)
+        }
+        className="border rounded-lg p-3 w-full"
       />
 
       <select
         value={priority}
         onChange={(e) =>
-          setPriority(e.target.value as any)
+          setPriority(
+            e.target.value as
+              | "Low"
+              | "Medium"
+              | "High"
+          )
         }
-        className="border p-3 rounded w-full"
+        className="border rounded-lg p-3 w-full"
       >
         <option>High</option>
         <option>Medium</option>
@@ -120,27 +120,20 @@ export default function AddTask({ onAdd }: AddTaskProps) {
       </select>
 
       <input
-        type="number"
-        placeholder="Estimated Time (minutes)"
-        value={estimatedTime}
+        type="date"
+        value={dueDate}
         onChange={(e) =>
-          setEstimatedTime(Number(e.target.value))
+          setDueDate(e.target.value)
         }
-        className="border p-3 rounded w-full"
-      />
-
-      <textarea
-        placeholder="Notes"
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        className="border p-3 rounded w-full"
+        className="border rounded-lg p-3 w-full"
       />
 
       <button
-        onClick={submit}
-        className="bg-blue-600 text-white w-full p-3 rounded"
+        onClick={handleSubmit}
+        disabled={loading}
+        className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg p-3 w-full"
       >
-        Add Task
+        {loading ? "Adding..." : "Add Task"}
       </button>
 
     </div>

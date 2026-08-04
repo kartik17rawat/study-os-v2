@@ -1,78 +1,92 @@
 "use client";
 
-import { SubjectAnalytics } from "@/types/analytics";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
 
 interface Props {
-  subjects: SubjectAnalytics[];
+  subjectStats: {
+    Physics: number;
+    Chemistry: number;
+    Maths: number;
+  };
 }
 
-export default function SubjectChart({
-  subjects,
-}: Props) {
-  if (subjects.length === 0) {
-    return (
-      <div className="bg-white rounded-2xl shadow-md p-6">
-        <h2 className="text-2xl font-bold mb-6">
-          Subject Performance
-        </h2>
+const COLORS = [
+  "#3B82F6",
+  "#10B981",
+  "#F59E0B",
+];
 
-        <p className="text-gray-500">
-          No Data Available
-        </p>
-      </div>
-    );
-  }
+export default function SubjectChart({
+  subjectStats,
+}: Props) {
+  const data = [
+    {
+      name: "Physics",
+      value: subjectStats.Physics,
+    },
+    {
+      name: "Chemistry",
+      value: subjectStats.Chemistry,
+    },
+    {
+      name: "Maths",
+      value: subjectStats.Maths,
+    },
+  ];
 
   return (
-    <div className="bg-white rounded-2xl shadow-md p-6">
+    <div className="bg-white rounded-xl shadow border p-6">
+
       <h2 className="text-2xl font-bold mb-6">
-        Subject Performance
+        📚 Subject Progress
       </h2>
 
-      <div className="space-y-6">
-        {subjects.map((subject) => {
-          const percentage =
-            subject.hours === 0
-              ? 0
-              : Math.min(
-                  100,
-                  Math.round(
-                    (subject.completed / subject.hours) * 100
-                  )
-                );
+      <div className="h-80">
 
-          return (
-            <div key={subject.subject}>
-              <div className="flex justify-between mb-2">
-                <span className="font-medium">
-                  {subject.subject}
-                </span>
+        <ResponsiveContainer
+          width="100%"
+          height="100%"
+        >
 
-                <span>{percentage}%</span>
-              </div>
+          <PieChart>
 
-              <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
-                <div
-                  className="h-3 rounded-full bg-blue-600 transition-all"
-                  style={{
-                    width: `${percentage}%`,
-                  }}
+            <Pie
+              data={data}
+              dataKey="value"
+              nameKey="name"
+              outerRadius={110}
+              label
+            >
+              {data.map((_, index) => (
+                <Cell
+                  key={index}
+                  fill={
+                    COLORS[
+                      index %
+                        COLORS.length
+                    ]
+                  }
                 />
-              </div>
+              ))}
+            </Pie>
 
-              <div className="mt-2 text-sm text-gray-500 flex justify-between">
-                <span>
-                  Hours: {subject.hours}
-                </span>
+            <Tooltip />
 
-                <span>
-                  Completed: {subject.completed}
-                </span>
-              </div>
-            </div>
-          );
-        })}
+            <Legend />
+
+          </PieChart>
+
+        </ResponsiveContainer>
+
       </div>
+
     </div>
   );
 }

@@ -1,44 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
-import { DailyReport } from "@/types/reports";
+import { useTasks } from "@/hooks/useTasks";
+import { useTests } from "@/hooks/useTests";
+import { useRevision } from "@/hooks/useRevision";
+import { useDashboard } from "@/hooks/useDashboard";
 
-import {
-  loadReports,
-  saveReports,
-} from "@/utils/reportsStorage";
+import { generateStudyReport } from "@/utils/reportGenerator";
 
 export function useReports() {
-  const [reports, setReports] =
-    useState<DailyReport[]>([]);
+  const { tasks } = useTasks();
+  const { tests } = useTests();
+  const { revisions } = useRevision();
+  const { dashboard } = useDashboard();
 
-  useEffect(() => {
-    setReports(loadReports());
-  }, []);
-
-  useEffect(() => {
-    saveReports(reports);
-  }, [reports]);
-
-  function addReport(
-    report: DailyReport
-  ) {
-    setReports(prev => [
-      ...prev,
-      report,
-    ]);
-  }
-
-  function deleteReport(id: string) {
-    setReports(prev =>
-      prev.filter(r => r.id !== id)
+  const report = useMemo(() => {
+    return generateStudyReport(
+      tasks,
+      tests,
+      revisions,
+      dashboard.studyStreak
     );
-  }
+  }, [
+    tasks,
+    tests,
+    revisions,
+    dashboard.studyStreak,
+  ]);
 
   return {
-    reports,
-    addReport,
-    deleteReport,
+    report,
   };
 }

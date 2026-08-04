@@ -1,113 +1,185 @@
 "use client";
 
-import Card from "@/components/common/Card";
-import Button from "@/components/common/Button";
-import { Revision } from "@/types/revision";
+import { useState } from "react";
 
-interface Props {
+import {
+  Revision,
+  RevisionPayload,
+} from "@/types/revision";
 
+import EditRevisionModal from "./EditRevisionModal";
+
+interface RevisionCardProps {
   revision: Revision;
 
-  onToggle: (id: string) => void;
+  updateRevision: (
+    id: string,
+    data: Partial<RevisionPayload>
+  ) => Promise<void>;
 
-  onDelete: (id: string) => void;
-
+  deleteRevision: (
+    id: string
+  ) => Promise<void>;
 }
 
 export default function RevisionCard({
-
   revision,
+  updateRevision,
+  deleteRevision,
+}: RevisionCardProps) {
+  const [isEditing, setIsEditing] =
+    useState(false);
 
-  onToggle,
+  async function handleToggle() {
+    await updateRevision(revision._id, {
+      status:
+        revision.status === "Pending"
+          ? "Completed"
+          : "Pending",
+    });
+  }
 
-  onDelete,
+  async function handleDelete() {
+    if (
+      !window.confirm(
+        "Delete this revision?"
+      )
+    )
+      return;
 
-}: Props) {
+    await deleteRevision(
+      revision._id
+    );
+  }
 
   return (
+    <>
+      <div className="bg-white rounded-xl shadow-md border p-6 hover:shadow-lg transition">
 
-    <Card>
+        <div className="flex justify-between items-start">
 
-      <div className="flex justify-between">
+          <div>
 
-        <div>
+            <h2 className="text-xl font-bold">
+              {revision.title}
+            </h2>
 
-          <h2 className="text-xl font-bold">
+            <p className="text-gray-500">
+              {revision.subject}
+            </p>
 
-            {revision.topic}
+          </div>
 
-          </h2>
-
-          <p className="text-gray-500">
-
-            {revision.subject}
-
-          </p>
-
-          <p className="text-gray-500">
-
-            {revision.chapter}
-
-          </p>
+          <span
+            className={`px-3 py-1 rounded-full text-white ${
+              revision.status ===
+              "Completed"
+                ? "bg-green-600"
+                : "bg-orange-500"
+            }`}
+          >
+            {revision.status}
+          </span>
 
         </div>
 
-        <span>
+        <div className="grid md:grid-cols-2 gap-4 mt-5">
 
-          {revision.difficulty}
+          <div>
 
-        </span>
+            <p>
+              <strong>
+                📖 Chapter:
+              </strong>{" "}
+              {revision.chapter}
+            </p>
+
+            <p>
+              <strong>
+                🔁 Stage:
+              </strong>{" "}
+              {revision.stage}
+            </p>
+
+          </div>
+
+          <div>
+
+            <p>
+              <strong>
+                📅 Date:
+              </strong>{" "}
+              {new Date(
+                revision.revisionDate
+              ).toLocaleDateString()}
+            </p>
+
+            <p>
+              <strong>
+                ⏱ Duration:
+              </strong>{" "}
+              {revision.duration} min
+            </p>
+
+          </div>
+
+        </div>
+
+        {revision.notes && (
+          <div className="mt-5 border-t pt-4">
+
+            <h3 className="font-semibold">
+              Notes
+            </h3>
+
+            <p className="text-gray-600 mt-2">
+              {revision.notes}
+            </p>
+
+          </div>
+        )}
+
+        <div className="flex gap-3 mt-6">
+
+          <button
+            onClick={() =>
+              setIsEditing(true)
+            }
+            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+          >
+            Edit
+          </button>
+
+          <button
+            onClick={handleToggle}
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg"
+          >
+            {revision.status ===
+            "Pending"
+              ? "Complete"
+              : "Undo"}
+          </button>
+
+          <button
+            onClick={handleDelete}
+            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
+          >
+            Delete
+          </button>
+
+        </div>
 
       </div>
 
-      <div className="mt-4 space-y-2">
-
-        <p>
-
-          Revision #
-
-          {revision.revisionNumber}
-
-        </p>
-
-        <p>
-
-          Next:
-
-          {" "}
-
-          {revision.nextRevision || "-"}
-
-        </p>
-
-      </div>
-
-      <div className="flex gap-3 mt-6">
-
-        <Button
-          variant="success"
-          onClick={() =>
-            onToggle(revision.id)
+      {isEditing && (
+        <EditRevisionModal
+          revision={revision}
+          onSave={updateRevision}
+          onClose={() =>
+            setIsEditing(false)
           }
-        >
-          {revision.completed
-            ? "Undo"
-            : "Done"}
-        </Button>
-
-        <Button
-          variant="danger"
-          onClick={() =>
-            onDelete(revision.id)
-          }
-        >
-          Delete
-        </Button>
-
-      </div>
-
-    </Card>
-
+        />
+      )}
+    </>
   );
-
 }
