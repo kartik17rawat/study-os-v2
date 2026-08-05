@@ -13,9 +13,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
-
   const [rememberMe, setRememberMe] = useState(false);
-
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -75,12 +73,12 @@ export default function LoginForm() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-white to-indigo-100 p-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 space-y-6"
+        className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl space-y-6"
       >
         <div className="text-center">
           <h1 className="text-4xl font-bold text-blue-700">Study OS</h1>
 
-          <p className="text-gray-600 mt-2">Welcome Back 👋</p>
+          <p className="mt-2 text-gray-600">Welcome Back 👋</p>
 
           <p className="text-sm text-gray-500">Continue your JEE journey</p>
         </div>
@@ -91,7 +89,7 @@ export default function LoginForm() {
           <input
             type="email"
             placeholder="Enter your email"
-            className="w-full mt-2 border rounded-xl p-3 focus:ring-2 focus:ring-blue-500 outline-none"
+            className="mt-2 w-full rounded-xl border p-3 outline-none focus:ring-2 focus:ring-blue-500"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -104,7 +102,7 @@ export default function LoginForm() {
             <input
               type={showPassword ? "text" : "password"}
               placeholder="Enter password"
-              className="w-full border rounded-xl p-3 pr-16 focus:ring-2 focus:ring-blue-500 outline-none"
+              className="w-full rounded-xl border p-3 pr-16 outline-none focus:ring-2 focus:ring-blue-500"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -112,14 +110,14 @@ export default function LoginForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-blue-600 font-medium"
+              className="absolute right-3 top-1/2 -translate-y-1/2 font-medium text-blue-600"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
           </div>
         </div>
 
-        <div className="flex justify-between items-center text-sm">
+        <div className="flex items-center justify-between text-sm">
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
@@ -129,15 +127,18 @@ export default function LoginForm() {
             Remember Me
           </label>
 
-          <button type="button" className="text-blue-600 hover:underline">
+          <Link
+            href="/forgot-password"
+            className="font-medium text-blue-600 hover:underline"
+          >
             Forgot Password?
-          </button>
+          </Link>
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 hover:bg-blue-700 transition text-white rounded-xl py-3 font-semibold disabled:bg-gray-400"
+          className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:bg-gray-400"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
@@ -146,7 +147,7 @@ export default function LoginForm() {
           Don't have an account?{" "}
           <Link
             href="/signup"
-            className="text-blue-600 font-semibold hover:underline"
+            className="font-semibold text-blue-600 hover:underline"
           >
             Create Account
           </Link>

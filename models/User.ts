@@ -17,12 +17,24 @@ const UserSchema = new Schema(
       type: String,
       required: true,
     },
+
+    resetPasswordToken: {
+      type: String,
+      default: null,
+    },
+
+    resetPasswordExpires: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
   }
 );
 
-const User = models.User || model("User", UserSchema);
+const User =
+  models.User ||
+  model("User", UserSchema);
 
 export default User;
