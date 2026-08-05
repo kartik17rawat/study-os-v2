@@ -16,13 +16,9 @@ export default function UserMenu() {
   return (
     <div className="flex items-center gap-4">
       <div className="text-right">
-        <h3 className="font-semibold text-gray-800">
-          {user?.name}
-        </h3>
+        <h3 className="font-semibold text-gray-800">{user?.name}</h3>
 
-        <p className="text-sm text-gray-500">
-          {user?.email}
-        </p>
+        <p className="text-sm text-gray-500">{user?.email}</p>
       </div>
 
       <button

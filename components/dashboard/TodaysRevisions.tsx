@@ -3,55 +3,33 @@
 import Card from "@/components/common/Card";
 import EmptyState from "@/components/common/EmptyState";
 
-export default function TodaysRevisions() {
+interface Revision {
+  id: string;
+  topic: string;
+  subject: string;
+}
 
-  const revisions: any[] = [];
+export default function TodaysRevisions() {
+  const revisions: Revision[] = [];
 
   if (revisions.length === 0) {
-
     return (
-
       <EmptyState
-
         title="No Revisions Today"
-
         description="Great! Nothing scheduled."
-
       />
-
     );
-
   }
 
   return (
-
     <Card title="Today's Revisions">
+      {revisions.map((revision) => (
+        <div key={revision.id} className="border-b py-3">
+          <h3 className="font-semibold">{revision.topic}</h3>
 
-      {revisions.map(revision => (
-
-        <div
-          key={revision.id}
-          className="border-b py-3"
-        >
-
-          <h3 className="font-semibold">
-
-            {revision.topic}
-
-          </h3>
-
-          <p className="text-gray-500">
-
-            {revision.subject}
-
-          </p>
-
+          <p className="text-gray-500">{revision.subject}</p>
         </div>
-
       ))}
-
     </Card>
-
   );
-
 }

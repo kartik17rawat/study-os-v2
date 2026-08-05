@@ -12,20 +12,13 @@ export default function ProtectedRoute({
 }) {
   const router = useRouter();
 
-  const {
-    token,
-    loading,
-  } = useAuth();
+  const { token, loading } = useAuth();
 
   useEffect(() => {
     if (!loading && !token) {
       router.replace("/login");
     }
-  }, [
-    loading,
-    token,
-    router,
-  ]);
+  }, [loading, token, router]);
 
   if (loading) {
     return (

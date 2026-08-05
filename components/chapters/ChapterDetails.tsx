@@ -8,23 +8,12 @@ interface Props {
   onClose: () => void;
 }
 
-export default function ChapterDetails({
-  chapter,
-  onClose,
-}: Props) {
-
+export default function ChapterDetails({ chapter, onClose }: Props) {
   if (!chapter) return null;
 
   return (
-
-    <Modal
-      open={true}
-      title={chapter.name}
-      onClose={onClose}
-    >
-
+    <Modal open={true} title={chapter.name} onClose={onClose}>
       <div className="space-y-4">
-
         <p>
           <b>Subject:</b> {chapter.subject}
         </p>
@@ -34,25 +23,17 @@ export default function ChapterDetails({
         </p>
 
         <p>
-          <b>Topics:</b>{" "}
-          {chapter.completedTopics}/
-          {chapter.totalTopics}
+          <b>Topics:</b> {chapter.completedTopics}/{chapter.totalTopics}
         </p>
 
         <p>
-          <b>Mastery:</b>{" "}
-          {chapter.mastery}%
+          <b>Mastery:</b> {chapter.mastery}%
         </p>
 
         <p>
-          <b>Notes:</b>{" "}
-          {chapter.notes}
+          <b>Notes:</b> {chapter.notes}
         </p>
-
       </div>
-
     </Modal>
-
   );
-
 }

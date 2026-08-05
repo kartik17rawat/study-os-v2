@@ -6,85 +6,33 @@ import Input from "@/components/common/Input";
 import { Revision } from "@/types/revision";
 
 interface Props {
-
-  onSave: (
-    revision: Revision
-  ) => void;
-
+  onSave: (revision: Revision) => void;
 }
 
-export default function RevisionEditor({
+export default function RevisionEditor({ onSave }: Props) {
+  const [subject, setSubject] = useState<Revision["subject"]>("Physics");
 
-  onSave,
+  const [chapter, setChapter] = useState("");
 
-}: Props) {
+  const [topic, setTopic] = useState("");
 
-  const [
-
-    subject,
-
-    setSubject,
-
-  ] =
-    useState<Revision["subject"]>("Physics");
-
-  const [
-
-    chapter,
-
-    setChapter,
-
-  ] =
-    useState("");
-
-  const [
-
-    topic,
-
-    setTopic,
-
-  ] =
-    useState("");
-
-  const [
-
-    difficulty,
-
-    setDifficulty,
-
-  ] =
+  const [difficulty, setDifficulty] =
     useState<Revision["difficulty"]>("Medium");
 
-  const [
+  const [nextRevision, setNextRevision] = useState("");
 
-    nextRevision,
-
-    setNextRevision,
-
-  ] =
-    useState("");
-
-  const [
-
-    notes,
-
-    setNotes,
-
-  ] =
-    useState("");
+  const [notes, setNotes] = useState("");
 
   function save() {
+    if (!topic.trim()) return;
 
-    if (!topic.trim())
-      return;
-
-    const now =
-      new Date().toISOString();
+    const now = new Date().toISOString();
 
     onSave({
+      _id: crypto.randomUUID(),
+      id: crypto.randomUUID(),
 
-      id:
-        crypto.randomUUID(),
+      title: topic,
 
       subject,
 
@@ -92,9 +40,15 @@ export default function RevisionEditor({
 
       topic,
 
-      revisionNumber: 1,
+      revisionDate: now,
+
+      nextRevision,
+
+      duration: 60,
 
       difficulty,
+
+      stage: "Revision 1",
 
       status: "Pending",
 
@@ -102,157 +56,92 @@ export default function RevisionEditor({
 
       notes,
 
-      nextRevision,
-
       createdAt: now,
 
       updatedAt: now,
-
     });
 
     setChapter("");
     setTopic("");
     setNotes("");
     setNextRevision("");
-
   }
 
   return (
-
     <div className="bg-white rounded-2xl border shadow-sm p-6 space-y-5">
-
-      <h2 className="text-2xl font-bold">
-
-        Add Revision
-
-      </h2>
+      <h2 className="text-2xl font-bold">Add Revision</h2>
 
       <div className="grid md:grid-cols-2 gap-4">
-
         <select
-
           className="border rounded-xl p-3"
 
           value={subject}
 
-          onChange={(e)=>
-
-            setSubject(
-
-              e.target.value as Revision["subject"]
-
-            )
-
-          }
-
+          onChange={(e) => setSubject(e.target.value as Revision["subject"])}
         >
-
           <option>Physics</option>
 
           <option>Chemistry</option>
 
           <option>Maths</option>
-
         </select>
 
         <Input
-
           label="Chapter"
 
           value={chapter}
 
-          onChange={(e)=>
-
-            setChapter(e.target.value)
-
-          }
-
+          onChange={(e) => setChapter(e.target.value)}
         />
 
         <Input
-
           label="Topic"
 
           value={topic}
 
-          onChange={(e)=>
-
-            setTopic(e.target.value)
-
-          }
-
+          onChange={(e) => setTopic(e.target.value)}
         />
 
         <select
-
           className="border rounded-xl p-3"
 
           value={difficulty}
 
-          onChange={(e)=>
-
-            setDifficulty(
-
-              e.target.value as Revision["difficulty"]
-
-            )
-
+          onChange={(e) =>
+            setDifficulty(e.target.value as Revision["difficulty"])
           }
-
         >
-
           <option>Easy</option>
 
           <option>Medium</option>
 
           <option>Hard</option>
-
         </select>
 
         <Input
-
           type="date"
 
           label="Next Revision"
 
           value={nextRevision}
 
-          onChange={(e)=>
-
-            setNextRevision(e.target.value)
-
-          }
-
+          onChange={(e) => setNextRevision(e.target.value)}
         />
-
       </div>
 
       <textarea
-
         rows={4}
 
         value={notes}
 
-        onChange={(e)=>
-
-          setNotes(e.target.value)
-
-        }
+        onChange={(e) => setNotes(e.target.value)}
 
         className="w-full border rounded-xl p-4"
 
         placeholder="Notes"
-
       />
 
-      <Button onClick={save}>
-
-        Add Revision
-
-      </Button>
-
+      <Button onClick={save}>Add Revision</Button>
     </div>
-
   );
-
 }

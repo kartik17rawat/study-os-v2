@@ -4,53 +4,31 @@ import { useState } from "react";
 import { RevisionPayload } from "@/types/revision";
 
 interface AddRevisionProps {
-  onAdd: (
-    revision: RevisionPayload
-  ) => Promise<void>;
+  onAdd: (revision: RevisionPayload) => Promise<void>;
 }
 
-export default function AddRevision({
-  onAdd,
-}: AddRevisionProps) {
-  const today = new Date()
-    .toISOString()
-    .split("T")[0];
+export default function AddRevision({ onAdd }: AddRevisionProps) {
+  const today = new Date().toISOString().split("T")[0];
 
-  const [title, setTitle] =
-    useState("");
+  const [title, setTitle] = useState("");
 
-  const [subject, setSubject] =
-    useState<
-      "Physics" |
-      "Chemistry" |
-      "Maths"
-    >("Physics");
+  const [subject, setSubject] = useState<"Physics" | "Chemistry" | "Maths">(
+    "Physics"
+  );
 
-  const [chapter, setChapter] =
-    useState("");
+  const [chapter, setChapter] = useState("");
 
-  const [stage, setStage] =
-    useState<
-      | "Revision 1"
-      | "Revision 2"
-      | "Revision 3"
-      | "Revision 4"
-      | "Final Revision"
-    >("Revision 1");
+  const [stage, setStage] = useState<
+    "Revision 1" | "Revision 2" | "Revision 3" | "Revision 4" | "Final Revision"
+  >("Revision 1");
 
-  const [
-    revisionDate,
-    setRevisionDate,
-  ] = useState(today);
+  const [revisionDate, setRevisionDate] = useState(today);
 
-  const [duration, setDuration] =
-    useState(60);
+  const [duration, setDuration] = useState(60);
 
-  const [notes, setNotes] =
-    useState("");
+  const [notes, setNotes] = useState("");
 
-  const [loading, setLoading] =
-    useState(false);
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit() {
     if (!title.trim()) {
@@ -80,14 +58,10 @@ export default function AddRevision({
       setDuration(60);
       setNotes("");
 
-      alert(
-        "Revision Added Successfully"
-      );
+      alert("Revision Added Successfully");
     } catch (error) {
       console.error(error);
-      alert(
-        "Failed to add revision"
-      );
+      alert("Failed to add revision");
     } finally {
       setLoading(false);
     }
@@ -95,30 +69,20 @@ export default function AddRevision({
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-
-      <h2 className="text-2xl font-bold">
-        📖 Add Revision
-      </h2>
+      <h2 className="text-2xl font-bold">📖 Add Revision</h2>
 
       <input
         className="border rounded-lg p-3 w-full"
         placeholder="Revision Title"
         value={title}
-        onChange={(e) =>
-          setTitle(e.target.value)
-        }
+        onChange={(e) => setTitle(e.target.value)}
       />
 
       <select
         className="border rounded-lg p-3 w-full"
         value={subject}
         onChange={(e) =>
-          setSubject(
-            e.target.value as
-              | "Physics"
-              | "Chemistry"
-              | "Maths"
-          )
+          setSubject(e.target.value as "Physics" | "Chemistry" | "Maths")
         }
       >
         <option>Physics</option>
@@ -130,9 +94,7 @@ export default function AddRevision({
         className="border rounded-lg p-3 w-full"
         placeholder="Chapter"
         value={chapter}
-        onChange={(e) =>
-          setChapter(e.target.value)
-        }
+        onChange={(e) => setChapter(e.target.value)}
       />
 
       <select
@@ -160,11 +122,7 @@ export default function AddRevision({
         type="date"
         className="border rounded-lg p-3 w-full"
         value={revisionDate}
-        onChange={(e) =>
-          setRevisionDate(
-            e.target.value
-          )
-        }
+        onChange={(e) => setRevisionDate(e.target.value)}
       />
 
       <input
@@ -172,13 +130,7 @@ export default function AddRevision({
         className="border rounded-lg p-3 w-full"
         placeholder="Duration (minutes)"
         value={duration}
-        onChange={(e) =>
-          setDuration(
-            Number(
-              e.target.value
-            )
-          )
-        }
+        onChange={(e) => setDuration(Number(e.target.value))}
       />
 
       <textarea
@@ -186,9 +138,7 @@ export default function AddRevision({
         className="border rounded-lg p-3 w-full"
         placeholder="Notes"
         value={notes}
-        onChange={(e) =>
-          setNotes(e.target.value)
-        }
+        onChange={(e) => setNotes(e.target.value)}
       />
 
       <button
@@ -196,11 +146,8 @@ export default function AddRevision({
         disabled={loading}
         className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg p-3 w-full"
       >
-        {loading
-          ? "Saving..."
-          : "Add Revision"}
+        {loading ? "Saving..." : "Add Revision"}
       </button>
-
     </div>
   );
 }

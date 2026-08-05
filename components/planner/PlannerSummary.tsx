@@ -7,45 +7,28 @@ interface Props {
   pending: number;
 }
 
-export default function PlannerSummary({
-  completed,
-  pending,
-}: Props) {
-
+export default function PlannerSummary({ completed, pending }: Props) {
   return (
-
     <Card title="Summary">
-
       <div className="space-y-4">
-
         <div className="flex justify-between">
-
           <span>Completed</span>
 
           <b>{completed}</b>
-
         </div>
 
         <div className="flex justify-between">
-
           <span>Pending</span>
 
           <b>{pending}</b>
-
         </div>
 
         <div className="flex justify-between">
-
           <span>Total</span>
 
           <b>{completed + pending}</b>
-
         </div>
-
       </div>
-
     </Card>
-
   );
-
 }

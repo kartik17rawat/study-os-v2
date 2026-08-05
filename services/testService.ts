@@ -36,10 +36,7 @@ export const testService = {
     return res.json();
   },
 
-  async updateTest(
-    id: string,
-    test: Partial<TestPayload>
-  ) {
+  async updateTest(id: string, test: Partial<TestPayload>) {
     const res = await fetch(`/api/tests/${id}`, {
       method: "PUT",
       headers: getAuthHeaders(),

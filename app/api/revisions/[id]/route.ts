@@ -3,10 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Revision from "@/models/Revision";
 
-import {
-  getTokenFromHeader,
-  verifyToken,
-} from "@/lib/auth";
+import { getTokenFromHeader, verifyToken } from "@/lib/auth";
 
 interface Params {
   params: Promise<{
@@ -14,16 +11,11 @@ interface Params {
   }>;
 }
 
-export async function PUT(
-  request: Request,
-  { params }: Params
-) {
+export async function PUT(request: Request, { params }: Params) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 
@@ -31,17 +23,16 @@ export async function PUT(
 
     const body = await request.json();
 
-    const revision =
-      await Revision.findOneAndUpdate(
-        {
-          _id: id,
-          userId: user.id,
-        },
-        body,
-        {
-          new: true,
-        }
-      );
+    const revision = await Revision.findOneAndUpdate(
+      {
+        _id: id,
+        userId: user.id,
+      },
+      body,
+      {
+        new: true,
+      }
+    );
 
     if (!revision) {
       return NextResponse.json(
@@ -54,9 +45,7 @@ export async function PUT(
       );
     }
 
-    return NextResponse.json(
-      revision
-    );
+    return NextResponse.json(revision);
   } catch (error) {
     console.error(error);
 
@@ -71,26 +60,20 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
-  request: Request,
-  { params }: Params
-) {
+export async function DELETE(request: Request, { params }: Params) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 
     const { id } = await params;
 
-    const revision =
-      await Revision.findOneAndDelete({
-        _id: id,
-        userId: user.id,
-      });
+    const revision = await Revision.findOneAndDelete({
+      _id: id,
+      userId: user.id,
+    });
 
     if (!revision) {
       return NextResponse.json(
@@ -104,8 +87,7 @@ export async function DELETE(
     }
 
     return NextResponse.json({
-      message:
-        "Revision deleted successfully",
+      message: "Revision deleted successfully",
     });
   } catch (error) {
     console.error(error);

@@ -3,18 +3,13 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Revision from "@/models/Revision";
 
-import {
-  getTokenFromHeader,
-  verifyToken,
-} from "@/lib/auth";
+import { getTokenFromHeader, verifyToken } from "@/lib/auth";
 
 export async function GET(request: Request) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 
@@ -43,9 +38,7 @@ export async function POST(request: Request) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 

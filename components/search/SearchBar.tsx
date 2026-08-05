@@ -5,19 +5,13 @@ interface SearchBarProps {
   onChange: (value: string) => void;
 }
 
-export default function SearchBar({
-  query,
-  onChange,
-}: SearchBarProps) {
+export default function SearchBar({ query, onChange }: SearchBarProps) {
   return (
     <div className="relative w-full">
-
       <input
         type="text"
         value={query}
-        onChange={(e) =>
-          onChange(e.target.value)
-        }
+        onChange={(e) => onChange(e.target.value)}
         placeholder="Search tasks, tests, revisions..."
         className="w-full rounded-xl border border-gray-300 bg-white px-12 py-3 text-gray-700 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
@@ -34,7 +28,6 @@ export default function SearchBar({
           ✕
         </button>
       )}
-
     </div>
   );
 }

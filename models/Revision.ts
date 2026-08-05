@@ -1,16 +1,9 @@
-import mongoose, {
-  Schema,
-  Document,
-  models,
-} from "mongoose";
+import mongoose, { Schema, Document, models } from "mongoose";
 
 export interface IRevision extends Document {
   title: string;
 
-  subject:
-    | "Physics"
-    | "Chemistry"
-    | "Maths";
+  subject: "Physics" | "Chemistry" | "Maths";
 
   chapter: string;
 
@@ -25,9 +18,7 @@ export interface IRevision extends Document {
 
   duration: number;
 
-  status:
-    | "Pending"
-    | "Completed";
+  status: "Pending" | "Completed";
 
   notes: string;
 
@@ -44,11 +35,7 @@ const RevisionSchema = new Schema(
 
     subject: {
       type: String,
-      enum: [
-        "Physics",
-        "Chemistry",
-        "Maths",
-      ],
+      enum: ["Physics", "Chemistry", "Maths"],
       required: true,
     },
 
@@ -81,10 +68,7 @@ const RevisionSchema = new Schema(
 
     status: {
       type: String,
-      enum: [
-        "Pending",
-        "Completed",
-      ],
+      enum: ["Pending", "Completed"],
       default: "Pending",
     },
 
@@ -105,7 +89,4 @@ const RevisionSchema = new Schema(
 );
 
 export default models.Revision ||
-  mongoose.model<IRevision>(
-    "Revision",
-    RevisionSchema
-  );
+  mongoose.model<IRevision>("Revision", RevisionSchema);

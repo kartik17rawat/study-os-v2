@@ -11,7 +11,6 @@ import EndDayButton from "./EndDayButton";
 export default function ReportsDashboard() {
   return (
     <div className="space-y-6">
-
       <ReportsHeader />
 
       <ReportSummary />
@@ -25,7 +24,6 @@ export default function ReportsDashboard() {
       <MonthlyReportCard />
 
       <EndDayButton />
-
     </div>
   );
 }

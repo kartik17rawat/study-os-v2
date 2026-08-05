@@ -19,20 +19,14 @@ export interface DashboardStats {
 }
 
 export interface SubjectProgress {
-
-  subject:
-    | "Physics"
-    | "Chemistry"
-    | "Mathematics";
+  subject: "Physics" | "Chemistry" | "Mathematics";
 
   completed: number;
 
   total: number;
-
 }
 
 export interface DashboardCard {
-
   title: string;
 
   value: string | number;
@@ -40,5 +34,4 @@ export interface DashboardCard {
   icon: string;
 
   color: string;
-
 }

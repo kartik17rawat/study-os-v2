@@ -28,10 +28,7 @@ export function buildSmartRevisionQueue(
   /* ---------- Pending Tasks ---------- */
 
   tasks
-    .filter(
-      (task) =>
-        task.status === "Pending"
-    )
+    .filter((task) => task.status === "Pending")
     .forEach((task) => {
       chapterMap.set(task.chapter, {
         chapter: task.chapter,
@@ -49,28 +46,21 @@ export function buildSmartRevisionQueue(
   /* ---------- Low Test Scores ---------- */
 
   tests.forEach((test) => {
-    const score =
-      (test.obtainedMarks /
-        test.totalMarks) *
-      100;
+    const score = (test.obtainedMarks / test.totalMarks) * 100;
 
     if (score < 50) {
-      const current =
-        chapterMap.get(test.chapter);
+      const current = chapterMap.get(test.chapter);
 
       chapterMap.set(test.chapter, {
         chapter: test.chapter,
 
         subject: test.subject,
 
-        priority:
-          (current?.priority ?? 0) + 40,
+        priority: (current?.priority ?? 0) + 40,
 
         reason: "Low test score",
 
-        daysSinceRevision:
-          current?.daysSinceRevision ??
-          999,
+        daysSinceRevision: current?.daysSinceRevision ?? 999,
       });
     }
   });
@@ -78,18 +68,13 @@ export function buildSmartRevisionQueue(
   /* ---------- Last Revision ---------- */
 
   revisions.forEach((revision) => {
-    const revisionDate = new Date(
-      revision.revisionDate
-    );
+    const revisionDate = new Date(revision.revisionDate);
 
     const diffDays = Math.floor(
-      (today.getTime() -
-        revisionDate.getTime()) /
-        (1000 * 60 * 60 * 24)
+      (today.getTime() - revisionDate.getTime()) / (1000 * 60 * 60 * 24)
     );
 
-    const current =
-      chapterMap.get(revision.chapter);
+    const current = chapterMap.get(revision.chapter);
 
     if (!current) {
       chapterMap.set(revision.chapter, {
@@ -99,30 +84,22 @@ export function buildSmartRevisionQueue(
 
         priority: diffDays,
 
-        reason:
-          "Needs periodic revision",
+        reason: "Needs periodic revision",
 
-        daysSinceRevision:
-          diffDays,
+        daysSinceRevision: diffDays,
 
-        lastRevisionDate:
-          revision.revisionDate,
+        lastRevisionDate: revision.revisionDate,
       });
     } else {
       current.priority += diffDays;
 
-      current.daysSinceRevision =
-        diffDays;
+      current.daysSinceRevision = diffDays;
 
-      current.lastRevisionDate =
-        revision.revisionDate;
+      current.lastRevisionDate = revision.revisionDate;
     }
   });
 
-  return Array.from(
-    chapterMap.values()
-  ).sort(
-    (a, b) =>
-      b.priority - a.priority
+  return Array.from(chapterMap.values()).sort(
+    (a, b) => b.priority - a.priority
   );
 }

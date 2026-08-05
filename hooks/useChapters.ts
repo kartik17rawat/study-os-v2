@@ -1,41 +1,21 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import {
-  Chapter,
-  ChapterFilter,
-} from "@/types/chapters";
+import { Chapter, ChapterFilter } from "@/types/chapters";
 
-import {
-  calculateChapterStats,
-} from "@/utils/chapters";
+import { calculateChapterStats } from "@/utils/chapters";
 
-import {
-  loadChapters,
-  saveChapters,
-} from "@/utils/chapterStorage";
+import { loadChapters, saveChapters } from "@/utils/chapterStorage";
 
 export function useChapters() {
+  const [chapters, setChapters] = useState<Chapter[]>([]);
 
-  const [
-    chapters,
-    setChapters,
-  ] = useState<Chapter[]>([]);
-
-  const [
-    filter,
-    setFilter,
-  ] =
-    useState<ChapterFilter>({
-      search: "",
-      subject: "",
-      status: "",
-    });
+  const [filter, setFilter] = useState<ChapterFilter>({
+    search: "",
+    subject: "",
+    status: "",
+  });
 
   useEffect(() => {
     setChapters(loadChapters());
@@ -45,72 +25,33 @@ export function useChapters() {
     saveChapters(chapters);
   }, [chapters]);
 
-  function addChapter(
-    chapter: Chapter
-  ) {
-    setChapters(prev => [
-      ...prev,
-      chapter,
-    ]);
+  function addChapter(chapter: Chapter) {
+    setChapters((prev) => [...prev, chapter]);
   }
 
-  function deleteChapter(
-    id: string
-  ) {
-    setChapters(prev =>
-      prev.filter(
-        c => c.id !== id
+  function deleteChapter(id: string) {
+    setChapters((prev) => prev.filter((c) => c.id !== id));
+  }
+
+  const filtered = useMemo(() => {
+    return chapters.filter((chapter) => {
+      if (
+        filter.search &&
+        !chapter.name.toLowerCase().includes(filter.search.toLowerCase())
       )
-    );
-  }
+        return false;
 
-  const filtered =
-    useMemo(() => {
+      if (filter.subject && chapter.subject !== filter.subject) return false;
 
-      return chapters.filter(
-        chapter => {
+      if (filter.status && chapter.status !== filter.status) return false;
 
-          if (
-            filter.search &&
-            !chapter.name
-              .toLowerCase()
-              .includes(
-                filter.search.toLowerCase()
-              )
-          )
-            return false;
+      return true;
+    });
+  }, [chapters, filter]);
 
-          if (
-            filter.subject &&
-            chapter.subject !==
-              filter.subject
-          )
-            return false;
-
-          if (
-            filter.status &&
-            chapter.status !==
-              filter.status
-          )
-            return false;
-
-          return true;
-
-        }
-      );
-
-    }, [
-      chapters,
-      filter,
-    ]);
-
-  const stats =
-    calculateChapterStats(
-      chapters
-    );
+  const stats = calculateChapterStats(chapters);
 
   return {
-
     chapters,
 
     filtered,
@@ -124,7 +65,5 @@ export function useChapters() {
     addChapter,
 
     deleteChapter,
-
   };
-
 }

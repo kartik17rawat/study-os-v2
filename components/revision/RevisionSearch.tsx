@@ -7,10 +7,7 @@ interface Props {
   onChange: (value: string) => void;
 }
 
-export default function RevisionSearch({
-  value,
-  onChange,
-}: Props) {
+export default function RevisionSearch({ value, onChange }: Props) {
   return (
     <SearchInput
       value={value}

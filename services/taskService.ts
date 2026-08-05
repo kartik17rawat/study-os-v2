@@ -2,11 +2,19 @@ export interface TaskPayload {
   title: string;
   subject: string;
   chapter: string;
-  priority: "Low" | "Medium" | "High";
-  status: "Pending" | "Completed";
-  dueDate: string;
-}
 
+  priority: "Low" | "Medium" | "High";
+
+  status: "Pending" | "Completed";
+
+  dueDate: string;
+
+  estimatedTime?: number;
+
+  topic?: string;
+
+  notes?: string;
+}
 function getAuthHeaders() {
   const token = localStorage.getItem("studyos_token");
 
@@ -43,10 +51,7 @@ export const taskService = {
     return res.json();
   },
 
-  async updateTask(
-    id: string,
-    task: Partial<TaskPayload>
-  ) {
+  async updateTask(id: string, task: Partial<TaskPayload>) {
     const res = await fetch(`/api/tasks/${id}`, {
       method: "PUT",
       headers: getAuthHeaders(),

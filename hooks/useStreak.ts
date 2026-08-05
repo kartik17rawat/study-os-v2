@@ -22,10 +22,7 @@ export function useStreak() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(streak)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(streak));
   }, [streak]);
 
   function updateStreak() {
@@ -36,9 +33,7 @@ export function useStreak() {
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
 
-    const yesterdayString = yesterday
-      .toISOString()
-      .split("T")[0];
+    const yesterdayString = yesterday.toISOString().split("T")[0];
 
     let current = 1;
 

@@ -8,9 +8,7 @@ export async function GET(request: Request) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 
@@ -39,9 +37,7 @@ export async function POST(request: Request) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 

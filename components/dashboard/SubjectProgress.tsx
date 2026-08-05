@@ -10,99 +10,94 @@ interface Props {
   };
 }
 
-export default function SubjectProgress({
-  subjectProgress,
-}: Props) {
+export default function SubjectProgress({ subjectProgress }: Props) {
   const total =
-    subjectProgress.Physics +
-    subjectProgress.Chemistry +
-    subjectProgress.Maths;
-
-  const physics =
-    total === 0
-      ? 0
-      : Math.round(
-          (subjectProgress.Physics / total) * 100
-        );
-
-  const chemistry =
-    total === 0
-      ? 0
-      : Math.round(
-          (subjectProgress.Chemistry / total) * 100
-        );
-
-  const maths =
-    total === 0
-      ? 0
-      : Math.round(
-          (subjectProgress.Maths / total) * 100
-        );
+    subjectProgress.Physics + subjectProgress.Chemistry + subjectProgress.Maths;
 
   const subjects = [
     {
       name: "Physics",
-      value: physics,
+      icon: "⚛️",
       completed: subjectProgress.Physics,
-      color: "bg-blue-600",
+      percent:
+        total === 0 ? 0 : Math.round((subjectProgress.Physics / total) * 100),
+      color: "from-blue-500 to-indigo-600",
+      bg: "bg-blue-50",
+      text: "text-blue-700",
     },
     {
       name: "Chemistry",
-      value: chemistry,
+      icon: "🧪",
       completed: subjectProgress.Chemistry,
-      color: "bg-green-600",
+      percent:
+        total === 0 ? 0 : Math.round((subjectProgress.Chemistry / total) * 100),
+      color: "from-green-500 to-emerald-600",
+      bg: "bg-green-50",
+      text: "text-green-700",
     },
     {
       name: "Mathematics",
-      value: maths,
+      icon: "📐",
       completed: subjectProgress.Maths,
-      color: "bg-red-600",
+      percent:
+        total === 0 ? 0 : Math.round((subjectProgress.Maths / total) * 100),
+      color: "from-red-500 to-pink-600",
+      bg: "bg-red-50",
+      text: "text-red-700",
     },
   ];
 
   return (
-    <Card title="Subject Progress">
+    <Card
+      title="📚 Subject Progress"
+      subtitle="Track your performance in each subject"
+    >
       <div className="space-y-6">
-
         {subjects.map((subject) => (
+          <div
+            key={subject.name}
+            className={`rounded-2xl border ${subject.bg} p-5 shadow-sm hover:shadow-md transition-all duration-300`}
+          >
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-4">
+                <div className="text-4xl">{subject.icon}</div>
 
-          <div key={subject.name}>
+                <div>
+                  <h3 className={`text-lg font-bold ${subject.text}`}>
+                    {subject.name}
+                  </h3>
 
-            <div className="flex justify-between mb-2">
-
-              <div>
-
-                <span className="font-medium">
-                  {subject.name}
-                </span>
-
-                <p className="text-xs text-gray-500">
-                  {subject.completed} completed tasks
-                </p>
-
+                  <p className="text-sm text-gray-500">
+                    {subject.completed} completed tasks
+                  </p>
+                </div>
               </div>
 
-              <span className="font-semibold">
-                {subject.value}%
-              </span>
-
+              <div className="text-right">
+                <p className={`text-3xl font-bold ${subject.text}`}>
+                  {subject.percent}%
+                </p>
+              </div>
             </div>
 
-            <div className="w-full bg-gray-200 h-3 rounded-full">
+            <div className="mt-4">
+              <div className="flex justify-between text-sm text-gray-500 mb-2">
+                <span>Progress</span>
 
-              <div
-                className={`${subject.color} h-3 rounded-full transition-all duration-500`}
-                style={{
-                  width: `${subject.value}%`,
-                }}
-              />
+                <span>{subject.percent}%</span>
+              </div>
 
+              <div className="h-4 bg-gray-200 rounded-full overflow-hidden">
+                <div
+                  className={`h-full rounded-full bg-gradient-to-r ${subject.color} transition-all duration-700`}
+                  style={{
+                    width: `${subject.percent}%`,
+                  }}
+                />
+              </div>
             </div>
-
           </div>
-
         ))}
-
       </div>
     </Card>
   );

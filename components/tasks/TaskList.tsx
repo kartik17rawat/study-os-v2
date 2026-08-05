@@ -7,13 +7,8 @@ import TaskCard from "./TaskCard";
 interface TaskListProps {
   tasks: Task[];
   loading: boolean;
-  updateTask: (
-    id: string,
-    task: Partial<TaskPayload>
-  ) => Promise<void>;
-  deleteTask: (
-    id: string
-  ) => Promise<void>;
+  updateTask: (id: string, task: Partial<TaskPayload>) => Promise<void>;
+  deleteTask: (id: string) => Promise<void>;
 }
 
 export default function TaskList({
@@ -25,9 +20,7 @@ export default function TaskList({
   if (loading) {
     return (
       <div className="bg-white rounded-xl shadow p-8 text-center">
-        <h2 className="text-xl font-bold">
-          Loading Tasks...
-        </h2>
+        <h2 className="text-xl font-bold">Loading Tasks...</h2>
       </div>
     );
   }
@@ -35,13 +28,9 @@ export default function TaskList({
   if (tasks.length === 0) {
     return (
       <div className="bg-white rounded-xl shadow p-8 text-center">
-        <h2 className="text-2xl font-bold">
-          📚 No Tasks Found
-        </h2>
+        <h2 className="text-2xl font-bold">📚 No Tasks Found</h2>
 
-        <p className="text-gray-500 mt-2">
-          Add your first study task.
-        </p>
+        <p className="text-gray-500 mt-2">Add your first study task.</p>
       </div>
     );
   }

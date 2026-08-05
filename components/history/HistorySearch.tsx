@@ -7,19 +7,12 @@ interface Props {
   onChange: (value: string) => void;
 }
 
-export default function HistorySearch({
-  value,
-  onChange,
-}: Props) {
-
+export default function HistorySearch({ value, onChange }: Props) {
   return (
-
     <SearchInput
       value={value}
       onChange={onChange}
       placeholder="Search History..."
     />
-
   );
-
 }

@@ -1,92 +1,63 @@
 "use client";
 
-import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from "recharts";
+import { useTasks } from "@/hooks/useTasks";
 
-interface Props {
-  subjectStats: {
-    Physics: number;
-    Chemistry: number;
-    Maths: number;
-  };
-}
+export default function SubjectChart() {
+  const { tasks } = useTasks();
 
-const COLORS = [
-  "#3B82F6",
-  "#10B981",
-  "#F59E0B",
-];
+  const physics = tasks.filter((task) => task.subject === "Physics").length;
 
-export default function SubjectChart({
-  subjectStats,
-}: Props) {
-  const data = [
+  const chemistry = tasks.filter((task) => task.subject === "Chemistry").length;
+
+  const maths = tasks.filter((task) => task.subject === "Maths").length;
+
+  const total = physics + chemistry + maths || 1;
+
+  const subjects = [
     {
       name: "Physics",
-      value: subjectStats.Physics,
+      value: Math.round((physics / total) * 100),
+      count: physics,
+      color: "bg-blue-600",
     },
     {
       name: "Chemistry",
-      value: subjectStats.Chemistry,
+      value: Math.round((chemistry / total) * 100),
+      count: chemistry,
+      color: "bg-green-600",
     },
     {
       name: "Maths",
-      value: subjectStats.Maths,
+      value: Math.round((maths / total) * 100),
+      count: maths,
+      color: "bg-red-600",
     },
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow border p-6">
+    <div className="bg-white rounded-3xl shadow-lg p-6">
+      <h2 className="text-2xl font-bold mb-6">🥧 Subject Distribution</h2>
 
-      <h2 className="text-2xl font-bold mb-6">
-        📚 Subject Progress
-      </h2>
+      <div className="space-y-5">
+        {subjects.map((subject) => (
+          <div key={subject.name}>
+            <div className="flex justify-between mb-2">
+              <span>{subject.name}</span>
 
-      <div className="h-80">
+              <span>{subject.count} Tasks</span>
+            </div>
 
-        <ResponsiveContainer
-          width="100%"
-          height="100%"
-        >
-
-          <PieChart>
-
-            <Pie
-              data={data}
-              dataKey="value"
-              nameKey="name"
-              outerRadius={110}
-              label
-            >
-              {data.map((_, index) => (
-                <Cell
-                  key={index}
-                  fill={
-                    COLORS[
-                      index %
-                        COLORS.length
-                    ]
-                  }
-                />
-              ))}
-            </Pie>
-
-            <Tooltip />
-
-            <Legend />
-
-          </PieChart>
-
-        </ResponsiveContainer>
-
+            <div className="h-4 rounded-full bg-gray-200 overflow-hidden">
+              <div
+                className={`${subject.color} h-full rounded-full`}
+                style={{
+                  width: `${subject.value}%`,
+                }}
+              />
+            </div>
+          </div>
+        ))}
       </div>
-
     </div>
   );
 }

@@ -12,18 +12,12 @@ export function useSmartRevision() {
   const { tests } = useTests();
 
   const queue = useMemo(() => {
-    return buildSmartRevisionQueue(
-      revisions,
-      tests
-    );
+    return buildSmartRevisionQueue(revisions, tests);
   }, [revisions, tests]);
 
   return {
     queue,
 
-    topPriority:
-      queue.length > 0
-        ? queue[0]
-        : null,
+    topPriority: queue.length > 0 ? queue[0] : null,
   };
 }

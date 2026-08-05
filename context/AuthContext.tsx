@@ -24,15 +24,9 @@ interface AuthContextType {
   logout: () => void;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -58,10 +52,7 @@ export function AuthProvider({
 
   const login = useCallback((jwt: string, loggedInUser: User) => {
     localStorage.setItem("studyos_token", jwt);
-    localStorage.setItem(
-      "studyos_user",
-      JSON.stringify(loggedInUser)
-    );
+    localStorage.setItem("studyos_user", JSON.stringify(loggedInUser));
 
     setToken(jwt);
     setUser(loggedInUser);
@@ -87,20 +78,14 @@ export function AuthProvider({
     [user, token, loading, login, logout]
   );
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
+    throw new Error("useAuth must be used inside AuthProvider");
   }
 
   return context;

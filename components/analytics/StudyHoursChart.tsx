@@ -14,18 +14,8 @@ interface Props {
   weeklyStudyHours: number[];
 }
 
-export default function StudyHoursChart({
-  weeklyStudyHours,
-}: Props) {
-  const days = [
-    "Mon",
-    "Tue",
-    "Wed",
-    "Thu",
-    "Fri",
-    "Sat",
-    "Sun",
-  ];
+export default function StudyHoursChart({ weeklyStudyHours }: Props) {
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   const data = days.map((day, index) => ({
     day,
@@ -34,20 +24,11 @@ export default function StudyHoursChart({
 
   return (
     <div className="bg-white rounded-xl shadow border p-6">
-
-      <h2 className="text-2xl font-bold mb-6">
-        📈 Weekly Study Hours
-      </h2>
+      <h2 className="text-2xl font-bold mb-6">📈 Weekly Study Hours</h2>
 
       <div className="h-80">
-
-        <ResponsiveContainer
-          width="100%"
-          height="100%"
-        >
-
+        <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>
-
             <CartesianGrid strokeDasharray="3 3" />
 
             <XAxis dataKey="day" />
@@ -62,13 +43,9 @@ export default function StudyHoursChart({
               stroke="#2563eb"
               strokeWidth={3}
             />
-
           </LineChart>
-
         </ResponsiveContainer>
-
       </div>
-
     </div>
   );
 }

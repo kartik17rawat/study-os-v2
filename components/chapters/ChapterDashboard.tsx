@@ -17,46 +17,28 @@ import { Chapter } from "@/types/chapters";
 import { useChapters } from "@/hooks/useChapters";
 
 export default function ChapterDashboard() {
-  const {
-    filtered,
-    stats,
-    filter,
-    setFilter,
-    addChapter,
-    deleteChapter,
-  } = useChapters();
+  const { filtered, stats, filter, setFilter, addChapter, deleteChapter } =
+    useChapters();
 
-  const [selected, setSelected] =
-    useState<Chapter | null>(null);
+  const [selected, setSelected] = useState<Chapter | null>(null);
 
   const average =
     filtered.length === 0
       ? 0
       : Math.round(
-          filtered.reduce(
-            (sum, chapter) =>
-              sum + chapter.mastery,
-            0
-          ) / filtered.length
+          filtered.reduce((sum, chapter) => sum + chapter.mastery, 0) /
+            filtered.length
         );
 
   return (
     <div className="space-y-6">
-
       <ChapterHeader />
 
-      <ChapterStats
-        stats={stats}
-      />
+      <ChapterStats stats={stats} />
 
-      <ChapterProgress
-        completed={stats.completed}
-        total={stats.total}
-      />
+      <ChapterProgress completed={stats.completed} total={stats.total} />
 
-      <MasteryChart
-        average={average}
-      />
+      <MasteryChart average={average} />
 
       <ChapterSearch
         value={filter.search}
@@ -68,29 +50,15 @@ export default function ChapterDashboard() {
         }
       />
 
-      <ChapterFilters
-        filter={filter}
-        onChange={setFilter}
-      />
+      <ChapterFilters filter={filter} onChange={setFilter} />
 
-      <ChapterEditor
-        onSave={addChapter}
-      />
+      <ChapterEditor onSave={addChapter} />
 
       <ChapterTimeline />
 
-      <ChapterList
-        chapters={filtered}
-        onDelete={deleteChapter}
-      />
+      <ChapterList chapters={filtered} onDelete={deleteChapter} />
 
-      <ChapterDetails
-        chapter={selected}
-        onClose={() =>
-          setSelected(null)
-        }
-      />
-
+      <ChapterDetails chapter={selected} onClose={() => setSelected(null)} />
     </div>
   );
 }

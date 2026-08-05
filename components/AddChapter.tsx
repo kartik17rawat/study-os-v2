@@ -7,29 +7,27 @@ interface AddChapterProps {
   onAdd: (chapter: Chapter) => void;
 }
 
-export default function AddChapter({
-  onAdd,
-}: AddChapterProps) {
-  const [subject, setSubject] = useState<
-    "Physics" | "Chemistry" | "Maths"
-  >("Physics");
+export default function AddChapter({ onAdd }: AddChapterProps) {
+  const [subject, setSubject] = useState<"Physics" | "Chemistry" | "Maths">(
+    "Physics"
+  );
 
   const [chapter, setChapter] = useState("");
 
   function handleAdd() {
     if (!chapter.trim()) return;
-const data: Chapter = {
-  id: crypto.randomUUID(),
-  subject,
-  name: chapter,
-  totalTopics: 0,
-  completedTopics: 0,
-  status: "Not Started",
-  mastery: 0,
-  notes: "",
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-};
+    const data: Chapter = {
+      id: crypto.randomUUID(),
+      subject,
+      name: chapter,
+      totalTopics: 0,
+      completedTopics: 0,
+      status: "Not Started",
+      mastery: 0,
+      notes: "",
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
 
     onAdd(data);
 
@@ -38,20 +36,12 @@ const data: Chapter = {
 
   return (
     <div className="bg-white rounded-xl shadow-md p-6 space-y-4">
-
-      <h2 className="text-2xl font-bold">
-  
-      </h2>
+      <h2 className="text-2xl font-bold"></h2>
 
       <select
         value={subject}
         onChange={(e) =>
-          setSubject(
-            e.target.value as
-              | "Physics"
-              | "Chemistry"
-              | "Maths"
-          )
+          setSubject(e.target.value as "Physics" | "Chemistry" | "Maths")
         }
         className="w-full border rounded-lg p-3"
       >
@@ -73,7 +63,6 @@ const data: Chapter = {
       >
         Add Chapter
       </button>
-
     </div>
   );
 }

@@ -51,42 +51,25 @@ export function buildDashboard(
   /* ---------------- Today's Tasks ---------------- */
 
   const todayTasks = tasks.filter(
-    (task) =>
-      task.dueDate?.split("T")[0] === today
+    (task) => task.dueDate?.split("T")[0] === today
   );
 
   /* ---------------- Upcoming Tests ---------------- */
 
   const upcomingTests = tests
-    .filter(
-      (test) =>
-        new Date(test.testDate) >=
-        new Date(today)
-    )
+    .filter((test) => new Date(test.testDate) >= new Date(today))
     .sort(
-      (a, b) =>
-        new Date(a.testDate).getTime() -
-        new Date(b.testDate).getTime()
+      (a, b) => new Date(a.testDate).getTime() - new Date(b.testDate).getTime()
     )
     .slice(0, 5);
 
   /* ---------------- Upcoming Revisions ---------------- */
 
   const upcomingRevisions = revisions
-    .filter(
-      (revision) =>
-        new Date(
-          revision.revisionDate
-        ) >= new Date(today)
-    )
+    .filter((revision) => new Date(revision.revisionDate) >= new Date(today))
     .sort(
       (a, b) =>
-        new Date(
-          a.revisionDate
-        ).getTime() -
-        new Date(
-          b.revisionDate
-        ).getTime()
+        new Date(a.revisionDate).getTime() - new Date(b.revisionDate).getTime()
     )
     .slice(0, 5);
 
@@ -116,147 +99,89 @@ export function buildDashboard(
       subject: revision.subject,
       date: revision.revisionDate,
     })),
-  ].sort(
-    (a, b) =>
-      new Date(a.date).getTime() -
-      new Date(b.date).getTime()
-  );
+  ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
   /* ---------------- Statistics ---------------- */
 
   const completedTasks = tasks.filter(
-    (task) =>
-      task.status === "Completed"
+    (task) => task.status === "Completed"
   ).length;
 
   const analyzedTests = tests.filter(
-    (test) =>
-      test.status === "Analyzed"
+    (test) => test.status === "Analyzed"
   ).length;
 
-  const completedRevisions =
-    revisions.filter(
-      (revision) =>
-        revision.status === "Completed"
-    ).length;
+  const completedRevisions = revisions.filter(
+    (revision) => revision.status === "Completed"
+  ).length;
 
   /* ---------------- Subject Progress ---------------- */
 
   const subjectProgress = {
     Physics: tasks.filter(
-      (task) =>
-        task.subject === "Physics" &&
-        task.status === "Completed"
+      (task) => task.subject === "Physics" && task.status === "Completed"
     ).length,
 
     Chemistry: tasks.filter(
-      (task) =>
-        task.subject === "Chemistry" &&
-        task.status === "Completed"
+      (task) => task.subject === "Chemistry" && task.status === "Completed"
     ).length,
 
     Maths: tasks.filter(
-      (task) =>
-        task.subject === "Maths" &&
-        task.status === "Completed"
+      (task) => task.subject === "Maths" && task.status === "Completed"
     ).length,
   };
 
   /* ---------------- Today's Study Time ---------------- */
 
-  const todayStudyMinutes =
-    revisions
-      .filter(
-        (revision) =>
-          revision.revisionDate.split(
-            "T"
-          )[0] === today
-      )
-      .reduce(
-        (sum, revision) =>
-          sum + revision.duration,
-        0
-      );
+  const todayStudyMinutes = revisions
+    .filter((revision) => revision.revisionDate.split("T")[0] === today)
+    .reduce((sum, revision) => sum + revision.duration, 0);
 
   /* ---------------- Weekly Hours ---------------- */
 
-  const weeklyStudyHours =
-    new Array(7).fill(0);
+  const weeklyStudyHours = new Array(7).fill(0);
 
   const now = new Date();
 
   revisions.forEach((revision) => {
-    const revisionDate = new Date(
-      revision.revisionDate
-    );
+    const revisionDate = new Date(revision.revisionDate);
 
     const diff = Math.floor(
-      (now.getTime() -
-        revisionDate.getTime()) /
-        (1000 * 60 * 60 * 24)
+      (now.getTime() - revisionDate.getTime()) / (1000 * 60 * 60 * 24)
     );
 
     if (diff >= 0 && diff < 7) {
-      weeklyStudyHours[6 - diff] +=
-        revision.duration / 60;
+      weeklyStudyHours[6 - diff] += revision.duration / 60;
     }
   });
 
   /* ---------------- Goal Progress ---------------- */
 
   const goalProgress =
-    tasks.length === 0
-      ? 0
-      : Math.round(
-          (completedTasks /
-            tasks.length) *
-            100
-        );
+    tasks.length === 0 ? 0 : Math.round((completedTasks / tasks.length) * 100);
 
   /* ---------------- Study Streak ---------------- */
 
-  const studyDates =
-    new Set<string>();
+  const studyDates = new Set<string>();
 
   tasks
-    .filter(
-      (task) =>
-        task.status === "Completed"
-    )
+    .filter((task) => task.status === "Completed")
     .forEach((task) =>
-      studyDates.add(
-        new Date(task.dueDate)
-          .toISOString()
-          .split("T")[0]
-      )
+      studyDates.add(new Date(task.dueDate).toISOString().split("T")[0])
     );
 
   revisions
-    .filter(
-      (revision) =>
-        revision.status === "Completed"
-    )
+    .filter((revision) => revision.status === "Completed")
     .forEach((revision) =>
       studyDates.add(
-        new Date(
-          revision.revisionDate
-        )
-          .toISOString()
-          .split("T")[0]
+        new Date(revision.revisionDate).toISOString().split("T")[0]
       )
     );
 
   tests
-    .filter(
-      (test) =>
-        test.status === "Analyzed"
-    )
+    .filter((test) => test.status === "Analyzed")
     .forEach((test) =>
-      studyDates.add(
-        new Date(test.testDate)
-          .toISOString()
-          .split("T")[0]
-      )
+      studyDates.add(new Date(test.testDate).toISOString().split("T")[0])
     );
 
   let studyStreak = 0;
@@ -264,19 +189,13 @@ export function buildDashboard(
   const currentDate = new Date();
 
   while (true) {
-    const date =
-      currentDate
-        .toISOString()
-        .split("T")[0];
+    const date = currentDate.toISOString().split("T")[0];
 
-    if (!studyDates.has(date))
-      break;
+    if (!studyDates.has(date)) break;
 
     studyStreak++;
 
-    currentDate.setDate(
-      currentDate.getDate() - 1
-    );
+    currentDate.setDate(currentDate.getDate() - 1);
   }
 
   /* ---------------- Return ---------------- */
@@ -298,8 +217,7 @@ export function buildDashboard(
 
     analyzedTests,
 
-    totalRevisions:
-      revisions.length,
+    totalRevisions: revisions.length,
 
     completedRevisions,
 

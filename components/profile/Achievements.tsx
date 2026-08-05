@@ -12,9 +12,7 @@ export default function Achievements() {
 
   return (
     <Card title="Achievements">
-
       <div className="space-y-3">
-
         {achievements.map((item) => (
           <div
             key={item}
@@ -23,9 +21,7 @@ export default function Achievements() {
             {item}
           </div>
         ))}
-
       </div>
-
     </Card>
   );
 }

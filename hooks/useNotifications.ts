@@ -16,18 +16,12 @@ export function useNotifications() {
   const { revisions } = useRevision();
 
   const notifications = useMemo(() => {
-    return generateNotifications(
-      tasks,
-      tests,
-      revisions
-    );
+    return generateNotifications(tasks, tests, revisions);
   }, [tasks, tests, revisions]);
 
   return {
     notifications,
 
-    unreadCount: notifications.filter(
-      (n) => !n.read
-    ).length,
+    unreadCount: notifications.filter((n) => !n.read).length,
   };
 }

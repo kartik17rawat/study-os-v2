@@ -19,17 +19,9 @@ export default function Section({
     <section className={`space-y-4 ${className}`}>
       {(title || subtitle) && (
         <div>
-          {title && (
-            <h2 className="text-2xl font-bold">
-              {title}
-            </h2>
-          )}
+          {title && <h2 className="text-2xl font-bold">{title}</h2>}
 
-          {subtitle && (
-            <p className="text-gray-500 mt-1">
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="text-gray-500 mt-1">{subtitle}</p>}
         </div>
       )}
 

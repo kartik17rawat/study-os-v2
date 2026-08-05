@@ -3,7 +3,6 @@
 import Card from "@/components/common/Card";
 
 export default function ProfileStats() {
-
   const stats = [
     {
       title: "Study Hours",
@@ -25,30 +24,15 @@ export default function ProfileStats() {
 
   return (
     <Card title="Statistics">
-
       <div className="grid grid-cols-2 gap-4">
-
         {stats.map((item) => (
+          <div key={item.title} className="rounded-lg border p-4 text-center">
+            <p className="text-gray-500 text-sm">{item.title}</p>
 
-          <div
-            key={item.title}
-            className="rounded-lg border p-4 text-center"
-          >
-
-            <p className="text-gray-500 text-sm">
-              {item.title}
-            </p>
-
-            <h2 className="text-2xl font-bold mt-2">
-              {item.value}
-            </h2>
-
+            <h2 className="text-2xl font-bold mt-2">{item.value}</h2>
           </div>
-
         ))}
-
       </div>
-
     </Card>
   );
 }

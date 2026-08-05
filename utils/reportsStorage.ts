@@ -3,7 +3,6 @@ import { DailyReport } from "@/types/reports";
 const STORAGE_KEY = "study-os-reports";
 
 export function loadReports(): DailyReport[] {
-
   if (typeof window === "undefined") {
     return [];
   }
@@ -19,30 +18,20 @@ export function loadReports(): DailyReport[] {
   } catch {
     return [];
   }
-
 }
 
-export function saveReports(
-  reports: DailyReport[]
-): void {
-
+export function saveReports(reports: DailyReport[]): void {
   if (typeof window === "undefined") {
     return;
   }
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(reports)
-  );
-
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
 }
 
 export function clearReports(): void {
-
   if (typeof window === "undefined") {
     return;
   }
 
   localStorage.removeItem(STORAGE_KEY);
-
 }

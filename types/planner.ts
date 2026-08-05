@@ -1,19 +1,10 @@
-export type Subject =
-  | "Physics"
-  | "Chemistry"
-  | "Maths";
+export type Subject = "Physics" | "Chemistry" | "Maths";
 
-export type Priority =
-  | "High"
-  | "Medium"
-  | "Low";
+export type Priority = "High" | "Medium" | "Low";
 
-export type TaskStatus =
-  | "Pending"
-  | "Completed";
+export type TaskStatus = "Pending" | "Completed";
 
 export interface PlannerTask {
-
   id: string;
 
   subject: Subject;
@@ -39,11 +30,9 @@ export interface PlannerTask {
   createdAt: string;
 
   updatedAt: string;
-
 }
 
 export interface PlannerFilter {
-
   search: string;
 
   subject: string;
@@ -51,11 +40,9 @@ export interface PlannerFilter {
   priority: string;
 
   status: string;
-
 }
 
 export interface PlannerStats {
-
   total: number;
 
   completed: number;
@@ -63,5 +50,4 @@ export interface PlannerStats {
   pending: number;
 
   completion: number;
-
 }

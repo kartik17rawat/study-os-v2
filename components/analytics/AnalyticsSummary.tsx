@@ -7,9 +7,7 @@ interface Props {
   stats: AnalyticsStats;
 }
 
-export default function AnalyticsSummary({
-  stats,
-}: Props) {
+export default function AnalyticsSummary({ stats }: Props) {
   return (
     <Card title="Summary">
       <div className="space-y-3">

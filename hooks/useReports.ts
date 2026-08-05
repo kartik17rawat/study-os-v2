@@ -16,18 +16,8 @@ export function useReports() {
   const { dashboard } = useDashboard();
 
   const report = useMemo(() => {
-    return generateStudyReport(
-      tasks,
-      tests,
-      revisions,
-      dashboard.studyStreak
-    );
-  }, [
-    tasks,
-    tests,
-    revisions,
-    dashboard.studyStreak,
-  ]);
+    return generateStudyReport(tasks, tests, revisions, dashboard.studyStreak);
+  }, [tasks, tests, revisions, dashboard.studyStreak]);
 
   return {
     report,

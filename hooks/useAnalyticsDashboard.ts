@@ -9,40 +9,20 @@ import { useRevisions } from "@/hooks/useRevisions";
 import { buildAnalytics } from "@/utils/analyticsDashboard";
 
 export function useAnalyticsDashboard() {
-  const {
-    tasks,
-    loading: tasksLoading,
-  } = useTasks();
+  const { tasks, loading: tasksLoading } = useTasks();
 
-  const {
-    tests,
-    loading: testsLoading,
-  } = useTests();
+  const { tests, loading: testsLoading } = useTests();
 
-  const {
-    revisions,
-    loading: revisionsLoading,
-  } = useRevisions();
+  const { revisions, loading: revisionsLoading } = useRevisions();
 
   const analytics = useMemo(() => {
-    return buildAnalytics(
-      tasks,
-      tests,
-      revisions
-    );
-  }, [
-    tasks,
-    tests,
-    revisions,
-  ]);
+    return buildAnalytics(tasks, tests, revisions);
+  }, [tasks, tests, revisions]);
 
   return {
     analytics,
 
-    loading:
-      tasksLoading ||
-      testsLoading ||
-      revisionsLoading,
+    loading: tasksLoading || testsLoading || revisionsLoading,
 
     tasks,
     tests,

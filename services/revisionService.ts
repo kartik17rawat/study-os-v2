@@ -22,9 +22,7 @@ export const revisionService = {
     return res.json();
   },
 
-  async createRevision(
-    revision: RevisionPayload
-  ) {
+  async createRevision(revision: RevisionPayload) {
     const res = await fetch("/api/revisions", {
       method: "POST",
       headers: getAuthHeaders(),
@@ -38,18 +36,12 @@ export const revisionService = {
     return res.json();
   },
 
-  async updateRevision(
-    id: string,
-    revision: Partial<RevisionPayload>
-  ) {
-    const res = await fetch(
-      `/api/revisions/${id}`,
-      {
-        method: "PUT",
-        headers: getAuthHeaders(),
-        body: JSON.stringify(revision),
-      }
-    );
+  async updateRevision(id: string, revision: Partial<RevisionPayload>) {
+    const res = await fetch(`/api/revisions/${id}`, {
+      method: "PUT",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(revision),
+    });
 
     if (!res.ok) {
       throw new Error("Failed to update revision");
@@ -59,13 +51,10 @@ export const revisionService = {
   },
 
   async deleteRevision(id: string) {
-    const res = await fetch(
-      `/api/revisions/${id}`,
-      {
-        method: "DELETE",
-        headers: getAuthHeaders(),
-      }
-    );
+    const res = await fetch(`/api/revisions/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
 
     if (!res.ok) {
       throw new Error("Failed to delete revision");

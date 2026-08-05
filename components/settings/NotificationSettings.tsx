@@ -1,15 +1,15 @@
 "use client";
 
-import Card from "@/components/common/Card";
-
 export default function NotificationSettings() {
   return (
-    <Card title="Notifications">
-      <div className="flex justify-between items-center">
-        <span>Study Reminders</span>
+    <div className="rounded-3xl bg-white p-6 shadow-lg">
+      <h2 className="text-2xl font-bold">
+        🔔 Notifications
+      </h2>
 
-        <input type="checkbox" defaultChecked />
-      </div>
-    </Card>
+      <p className="mt-2 text-gray-500">
+        Manage reminders and notification preferences.
+      </p>
+    </div>
   );
 }

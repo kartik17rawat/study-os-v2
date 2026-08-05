@@ -7,17 +7,12 @@ interface Props {
   onSave: (test: Test) => void;
 }
 
-export default function TestEditor({
-  onSave,
-}: Props) {
-
+export default function TestEditor({ onSave }: Props) {
   const [title, setTitle] = useState("");
   const [chapter, setChapter] = useState("");
 
   function save() {
-
-    const now =
-      new Date().toISOString();
+    const now = new Date().toISOString();
 
     onSave({
       id: crypto.randomUUID(),
@@ -44,23 +39,18 @@ export default function TestEditor({
 
   return (
     <div className="bg-white rounded-xl shadow p-6 space-y-4">
-
       <input
         className="border rounded-lg p-3 w-full"
         placeholder="Test Title"
         value={title}
-        onChange={(e) =>
-          setTitle(e.target.value)
-        }
+        onChange={(e) => setTitle(e.target.value)}
       />
 
       <input
         className="border rounded-lg p-3 w-full"
         placeholder="Chapter"
         value={chapter}
-        onChange={(e) =>
-          setChapter(e.target.value)
-        }
+        onChange={(e) => setChapter(e.target.value)}
       />
 
       <button
@@ -69,7 +59,6 @@ export default function TestEditor({
       >
         Add Test
       </button>
-
     </div>
   );
 }

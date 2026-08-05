@@ -7,21 +7,17 @@ interface AddTaskProps {
   onAdd: (task: TaskPayload) => Promise<void>;
 }
 
-export default function AddTask({
-  onAdd,
-}: AddTaskProps) {
+export default function AddTask({ onAdd }: AddTaskProps) {
   const today = new Date().toISOString().split("T")[0];
 
   const [title, setTitle] = useState("");
-  const [subject, setSubject] = useState<
-    "Physics" | "Chemistry" | "Maths"
-  >("Physics");
+  const [subject, setSubject] = useState<"Physics" | "Chemistry" | "Maths">(
+    "Physics"
+  );
 
   const [chapter, setChapter] = useState("");
 
-  const [priority, setPriority] = useState<
-    "Low" | "Medium" | "High"
-  >("Medium");
+  const [priority, setPriority] = useState<"Low" | "Medium" | "High">("Medium");
 
   const [dueDate, setDueDate] = useState(today);
 
@@ -62,10 +58,7 @@ export default function AddTask({
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-
-      <h2 className="text-2xl font-bold">
-        ➕ Add Task
-      </h2>
+      <h2 className="text-2xl font-bold">➕ Add Task</h2>
 
       <input
         type="text"
@@ -78,12 +71,7 @@ export default function AddTask({
       <select
         value={subject}
         onChange={(e) =>
-          setSubject(
-            e.target.value as
-              | "Physics"
-              | "Chemistry"
-              | "Maths"
-          )
+          setSubject(e.target.value as "Physics" | "Chemistry" | "Maths")
         }
         className="border rounded-lg p-3 w-full"
       >
@@ -96,21 +84,14 @@ export default function AddTask({
         type="text"
         placeholder="Chapter"
         value={chapter}
-        onChange={(e) =>
-          setChapter(e.target.value)
-        }
+        onChange={(e) => setChapter(e.target.value)}
         className="border rounded-lg p-3 w-full"
       />
 
       <select
         value={priority}
         onChange={(e) =>
-          setPriority(
-            e.target.value as
-              | "Low"
-              | "Medium"
-              | "High"
-          )
+          setPriority(e.target.value as "Low" | "Medium" | "High")
         }
         className="border rounded-lg p-3 w-full"
       >
@@ -122,9 +103,7 @@ export default function AddTask({
       <input
         type="date"
         value={dueDate}
-        onChange={(e) =>
-          setDueDate(e.target.value)
-        }
+        onChange={(e) => setDueDate(e.target.value)}
         className="border rounded-lg p-3 w-full"
       />
 
@@ -135,7 +114,6 @@ export default function AddTask({
       >
         {loading ? "Adding..." : "Add Task"}
       </button>
-
     </div>
   );
 }

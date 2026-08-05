@@ -13,140 +13,139 @@ import TaskEditor from "./TaskEditor";
 import TaskFilters from "./TaskFilters";
 import TaskSearch from "./TaskSearch";
 import TaskCalendar from "./TaskCalendar";
-import TaskDetails from "./TaskDetails";
+import PlannerBoard from "./board/PlannerBoard";
+
+import EditTaskModal from "@/components/tasks/EditTaskModal";
 
 import { PlannerTask } from "@/types/planner";
-import { usePlanner } from "@/hooks/usePlanner";
+import { usePlannerShared } from "@/hooks/usePlannerShared";
 
 export default function PlannerDashboard() {
-
   const {
-
     filteredTasks,
-
     stats,
-
     filter,
-
     setFilter,
-
     addTask,
-
+    editTask,
     deleteTask,
-
     toggleTask,
+  } = usePlannerShared();
 
-  } = usePlanner();
+  const [selectedTask, setSelectedTask] = useState<PlannerTask | null>(null);
 
-  const [
-
-    selectedTask,
-
-    setSelectedTask,
-
-  ] =
-    useState<PlannerTask | null>(null);
+  const [view, setView] = useState<"list" | "board">("list");
 
   return (
-
     <div className="flex gap-6">
-
       <div className="w-72">
-
         <PlannerSidebar />
-
       </div>
 
       <div className="flex-1 space-y-6">
-
         <PlannerHeader />
 
-        <PlannerStats stats={stats} />
-
-        <PlannerProgress
-
-          completed={stats.completed}
-
+        <PlannerStats
           total={stats.total}
-
-        />
-
-        <PlannerSummary
-
           completed={stats.completed}
-
           pending={stats.pending}
-
+          highPriority={stats.highPriority}
+          estimatedMinutes={stats.estimatedMinutes}
         />
 
-        <PlannerAnalytics
+        <PlannerProgress completed={stats.completed} total={stats.total} />
 
-          completion={stats.completion}
+        <PlannerSummary completed={stats.completed} pending={stats.pending} />
 
-        />
+        <PlannerAnalytics completion={stats.completion} />
 
         <TaskSearch
-
           value={filter.search}
-
-          onChange={(search)=>
-
+          onChange={(search) =>
             setFilter({
-
               ...filter,
-
               search,
-
             })
-
           }
-
         />
 
-        <TaskFilters
+        <TaskFilters filter={filter} onChange={setFilter} />
 
-          filter={filter}
+        {/* View Switch */}
 
-          onChange={setFilter}
+        <div className="flex justify-end">
+          <div className="flex rounded-2xl bg-gray-100 p-1">
+            <button
+              onClick={() => setView("list")}
+              className={`px-5 py-2 rounded-xl font-medium transition ${
+                view === "list"
+                  ? "bg-white shadow text-blue-600"
+                  : "text-gray-500"
+              }`}
+            >
+              📄 List
+            </button>
 
-        />
+            <button
+              onClick={() => setView("board")}
+              className={`px-5 py-2 rounded-xl font-medium transition ${
+                view === "board"
+                  ? "bg-white shadow text-blue-600"
+                  : "text-gray-500"
+              }`}
+            >
+              📦 Board
+            </button>
+          </div>
+        </div>
 
-        <TaskEditor
-
-          onSave={addTask}
-
-        />
+        <TaskEditor onSave={addTask} />
 
         <TaskCalendar />
 
-        <PlannerTaskList
+        {/* Planner Views */}
 
-          tasks={filteredTasks}
+        {view === "list" ? (
+          <PlannerTaskList
+            tasks={filteredTasks}
+            onToggle={toggleTask}
+            onDelete={deleteTask}
+            onEdit={setSelectedTask}
+          />
+        ) : (
+          <PlannerBoard
+            tasks={filteredTasks}
+            onToggle={toggleTask}
+            onDelete={deleteTask}
+            onEdit={setSelectedTask}
+          />
+        )}
 
-          onToggle={toggleTask}
+        {/* Edit Modal */}
 
-          onDelete={deleteTask}
+        {selectedTask && (
+          <EditTaskModal
+            task={selectedTask}
+            onSave={async (_, data) => {
+              await editTask({
+                ...selectedTask,
+                task: data.title ?? selectedTask.task,
+                subject:
+                  (data.subject as PlannerTask["subject"]) ??
+                  selectedTask.subject,
+                chapter: data.chapter ?? selectedTask.chapter,
+                priority:
+                  (data.priority as PlannerTask["priority"]) ??
+                  selectedTask.priority,
+                date: data.dueDate ?? selectedTask.date,
+              });
 
-          onEdit={setSelectedTask}
-
-        />
-
+              setSelectedTask(null);
+            }}
+            onClose={() => setSelectedTask(null)}
+          />
+        )}
       </div>
-
-      <TaskDetails
-
-        task={selectedTask}
-
-        onClose={()=>
-
-          setSelectedTask(null)
-
-        }
-
-      />
-
     </div>
-
   );
-
 }

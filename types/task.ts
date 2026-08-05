@@ -1,6 +1,7 @@
 export interface Task {
   _id: string;
-id: string;
+
+  id?: string;
   // Names
   title: string;
   topic?: string;

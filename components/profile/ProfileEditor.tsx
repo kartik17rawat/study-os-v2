@@ -26,7 +26,6 @@ export default function ProfileEditor() {
   return (
     <Card title="Edit Profile">
       <div className="space-y-4">
-
         <Input
           placeholder="Name"
           value={name}
@@ -45,13 +44,9 @@ export default function ProfileEditor() {
           onChange={(e) => setSchool(e.target.value)}
         />
 
-        <Button
-          variant="primary"
-          onClick={saveProfile}
-        >
+        <Button variant="primary" onClick={saveProfile}>
           Save Profile
         </Button>
-
       </div>
     </Card>
   );

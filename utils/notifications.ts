@@ -14,11 +14,7 @@ export function generateNotifications(
 
   // Pending High Priority Tasks
   tasks
-    .filter(
-      (task) =>
-        task.status === "Pending" &&
-        task.priority === "High"
-    )
+    .filter((task) => task.status === "Pending" && task.priority === "High")
     .forEach((task) => {
       notifications.push({
         id: task._id,
@@ -34,10 +30,7 @@ export function generateNotifications(
 
   // Today's Revisions
   revisions
-    .filter(
-      (revision) =>
-        revision.revisionDate.split("T")[0] === today
-    )
+    .filter((revision) => revision.revisionDate.split("T")[0] === today)
     .forEach((revision) => {
       notifications.push({
         id: revision._id,
@@ -68,9 +61,7 @@ export function generateNotifications(
     });
 
   notifications.sort(
-    (a, b) =>
-      new Date(a.date).getTime() -
-      new Date(b.date).getTime()
+    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
   );
 
   return notifications;

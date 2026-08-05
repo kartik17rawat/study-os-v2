@@ -13,10 +13,7 @@ export default function StorageSettings() {
 
   return (
     <Card title="Storage">
-      <Button
-        variant="danger"
-        onClick={clearData}
-      >
+      <Button variant="danger" onClick={clearData}>
         Clear Local Data
       </Button>
     </Card>

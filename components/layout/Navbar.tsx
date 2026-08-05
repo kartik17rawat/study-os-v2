@@ -25,42 +25,27 @@ export default function Navbar() {
 
   return (
     <header className="bg-blue-600 text-white rounded-2xl p-6 shadow-lg">
-
       <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
-
         {/* Left */}
 
         <div>
+          <h1 className="text-3xl font-bold">📚 Study OS</h1>
 
-          <h1 className="text-3xl font-bold">
-            📚 Study OS
-          </h1>
-
-          <p className="mt-2 opacity-90">
-            {today}
-          </p>
-
+          <p className="mt-2 opacity-90">{today}</p>
         </div>
 
         {/* Center */}
 
         <div className="flex-1 max-w-2xl">
-
           <GlobalSearch />
-
         </div>
 
         {/* Right */}
 
         <div className="text-right">
+          <p className="font-semibold text-lg">👋 {user?.name || "Student"}</p>
 
-          <p className="font-semibold text-lg">
-            👋 {user?.name || "Student"}
-          </p>
-
-          <p className="text-sm opacity-90">
-            {user?.email}
-          </p>
+          <p className="text-sm opacity-90">{user?.email}</p>
 
           <button
             onClick={handleLogout}
@@ -68,13 +53,10 @@ export default function Navbar() {
           >
             Logout
           </button>
-
         </div>
-
       </div>
 
       <div className="flex flex-wrap gap-3 mt-8">
-
         <Link
           href="/"
           className="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-blue-50 transition"
@@ -109,9 +91,7 @@ export default function Navbar() {
         >
           Analytics
         </Link>
-
       </div>
-
     </header>
   );
 }

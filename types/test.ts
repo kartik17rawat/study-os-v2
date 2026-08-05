@@ -1,12 +1,9 @@
 export type TestStatus =
-  | "Pending"
-  | "Pending Analysis"
-  | "Completed"
-  | "Analyzed";
+  "Pending" | "Pending Analysis" | "Completed" | "Analyzed";
 
 export interface Test {
- _id: string;
-id: string;
+  _id: string;
+  id: string;
 
   title: string;
 
@@ -15,12 +12,8 @@ id: string;
   chapter: string;
 
   type:
-  | "Chapter Test"
-  | "Part Test"
-  | "Mock Test"
-  | "JEE Main"
-  | "JEE Advanced";
-  
+    "Chapter Test" | "Part Test" | "Mock Test" | "JEE Main" | "JEE Advanced";
+
   testDate: string;
 
   duration: number;

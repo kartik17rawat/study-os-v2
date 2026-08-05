@@ -26,11 +26,7 @@ export function generateRecommendations(
         subject: task.subject,
         chapter: task.chapter,
         priority:
-          task.priority === "High"
-            ? 100
-            : task.priority === "Medium"
-            ? 75
-            : 50,
+          task.priority === "High" ? 100 : task.priority === "Medium" ? 75 : 50,
         reason: "Pending study task",
         action: "Study",
       });

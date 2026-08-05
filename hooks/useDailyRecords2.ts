@@ -17,17 +17,12 @@ export function useDailyRecords() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(records)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
   }, [records]);
 
   function saveRecord(record: DailyRecord) {
     setRecords((prev) => {
-      const index = prev.findIndex(
-        (r) => r.date === record.date
-      );
+      const index = prev.findIndex((r) => r.date === record.date);
 
       if (index >= 0) {
         const copy = [...prev];
@@ -44,9 +39,7 @@ export function useDailyRecords() {
   }
 
   function deleteRecord(date: string) {
-    setRecords((prev) =>
-      prev.filter((r) => r.date !== date)
-    );
+    setRecords((prev) => prev.filter((r) => r.date !== date));
   }
 
   return {

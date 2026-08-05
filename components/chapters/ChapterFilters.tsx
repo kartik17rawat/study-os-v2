@@ -7,17 +7,13 @@ interface Props {
   onChange: (filter: ChapterFilter) => void;
 }
 
-export default function ChapterFilters({
-  filter,
-  onChange,
-}: Props) {
+export default function ChapterFilters({ filter, onChange }: Props) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
-
       <select
         className="border rounded-xl p-3"
         value={filter.subject}
-        onChange={(e)=>
+        onChange={(e) =>
           onChange({
             ...filter,
             subject: e.target.value,
@@ -33,7 +29,7 @@ export default function ChapterFilters({
       <select
         className="border rounded-xl p-3"
         value={filter.status}
-        onChange={(e)=>
+        onChange={(e) =>
           onChange({
             ...filter,
             status: e.target.value,
@@ -45,7 +41,6 @@ export default function ChapterFilters({
         <option>In Progress</option>
         <option>Completed</option>
       </select>
-
     </div>
   );
 }

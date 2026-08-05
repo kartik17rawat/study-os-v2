@@ -20,7 +20,6 @@ export default function CalendarHeader({
 
   return (
     <div className="bg-white rounded-xl shadow p-5 flex items-center justify-between">
-
       <button
         onClick={onPrevious}
         className="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300"
@@ -29,9 +28,7 @@ export default function CalendarHeader({
       </button>
 
       <div className="text-center">
-        <h2 className="text-2xl font-bold">
-          {monthName}
-        </h2>
+        <h2 className="text-2xl font-bold">{monthName}</h2>
 
         <button
           onClick={onToday}
@@ -47,7 +44,6 @@ export default function CalendarHeader({
       >
         ▶
       </button>
-
     </div>
   );
 }

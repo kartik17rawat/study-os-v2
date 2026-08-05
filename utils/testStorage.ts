@@ -1,41 +1,23 @@
 import { Test } from "@/types/tests";
 
-const KEY =
-  "study-os-tests";
+const KEY = "study-os-tests";
 
 export function loadTests() {
+  if (typeof window === "undefined") return [];
 
-  if (typeof window === "undefined")
-    return [];
+  const data = localStorage.getItem(KEY);
 
-  const data =
-    localStorage.getItem(KEY);
-
-  if (!data)
-    return [];
+  if (!data) return [];
 
   try {
-
     return JSON.parse(data) as Test[];
-
   } catch {
-
     return [];
-
   }
-
 }
 
-export function saveTests(
-  tests: Test[]
-) {
+export function saveTests(tests: Test[]) {
+  if (typeof window === "undefined") return;
 
-  if (typeof window === "undefined")
-    return;
-
-  localStorage.setItem(
-    KEY,
-    JSON.stringify(tests)
-  );
-
+  localStorage.setItem(KEY, JSON.stringify(tests));
 }

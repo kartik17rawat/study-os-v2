@@ -1,17 +1,15 @@
 "use client";
 
-import Card from "@/components/common/Card";
-
 export default function AppearanceSettings() {
   return (
-    <Card title="Appearance">
-      <div className="flex justify-between items-center">
-        <span>Dark Mode</span>
+    <div className="rounded-3xl bg-white p-6 shadow-lg">
+      <h2 className="text-2xl font-bold">
+        🎨 Appearance
+      </h2>
 
-        <button className="px-4 py-2 rounded-lg bg-blue-600 text-white">
-          Coming Soon
-        </button>
-      </div>
-    </Card>
+      <p className="mt-2 text-gray-500">
+        Theme customization will be available here.
+      </p>
+    </div>
   );
 }

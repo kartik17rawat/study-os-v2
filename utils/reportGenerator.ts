@@ -14,14 +14,11 @@ export function generateStudyReport(
   ).length;
 
   const completedTests = tests.filter(
-    (test) =>
-      test.status === "Completed" ||
-      test.status === "Analyzed"
+    (test) => test.status === "Completed" || test.status === "Analyzed"
   ).length;
 
   const completedRevisions = revisions.filter(
-    (revision) =>
-      revision.status === "Completed"
+    (revision) => revision.status === "Completed"
   ).length;
 
   const studyMinutes = revisions.reduce(
@@ -30,46 +27,28 @@ export function generateStudyReport(
   );
 
   const productivity =
-    tasks.length === 0
-      ? 0
-      : Math.round(
-          (completedTasks / tasks.length) * 100
-        );
+    tasks.length === 0 ? 0 : Math.round((completedTasks / tasks.length) * 100);
 
   const subjects = ["Physics", "Chemistry", "Maths"];
 
-  const completedBySubject: Record<
-    string,
-    number
-  > = {
+  const completedBySubject: Record<string, number> = {
     Physics: 0,
     Chemistry: 0,
     Maths: 0,
   };
 
   tasks
-    .filter(
-      (task) =>
-        task.status === "Completed"
-    )
+    .filter((task) => task.status === "Completed")
     .forEach((task) => {
       completedBySubject[task.subject]++;
     });
 
-  const strongestSubject = subjects.reduce(
-    (best, current) =>
-      completedBySubject[current] >
-      completedBySubject[best]
-        ? current
-        : best
+  const strongestSubject = subjects.reduce((best, current) =>
+    completedBySubject[current] > completedBySubject[best] ? current : best
   );
 
-  const weakestSubject = subjects.reduce(
-    (worst, current) =>
-      completedBySubject[current] <
-      completedBySubject[worst]
-        ? current
-        : worst
+  const weakestSubject = subjects.reduce((worst, current) =>
+    completedBySubject[current] < completedBySubject[worst] ? current : worst
   );
 
   return {
@@ -77,14 +56,12 @@ export function generateStudyReport(
 
     totalTasks: tasks.length,
     completedTasks,
-    pendingTasks:
-      tasks.length - completedTasks,
+    pendingTasks: tasks.length - completedTasks,
 
     totalTests: tests.length,
     completedTests,
 
-    totalRevisions:
-      revisions.length,
+    totalRevisions: revisions.length,
     completedRevisions,
 
     studyMinutes,

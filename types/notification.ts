@@ -1,14 +1,7 @@
 export type NotificationType =
-  | "Task"
-  | "Test"
-  | "Revision"
-  | "Reminder"
-  | "Achievement";
+  "Task" | "Test" | "Revision" | "Reminder" | "Achievement";
 
-export type NotificationPriority =
-  | "High"
-  | "Medium"
-  | "Low";
+export type NotificationPriority = "High" | "Medium" | "Low";
 
 export interface Notification {
   id: string;

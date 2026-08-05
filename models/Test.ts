@@ -1,25 +1,14 @@
-import mongoose, {
-  Schema,
-  Document,
-  models,
-} from "mongoose";
+import mongoose, { Schema, Document, models } from "mongoose";
 
 export interface ITest extends Document {
   title: string;
 
-  subject:
-    | "Physics"
-    | "Chemistry"
-    | "Maths";
+  subject: "Physics" | "Chemistry" | "Maths";
 
   chapter: string;
 
   type:
-    | "Chapter Test"
-    | "Part Test"
-    | "Mock Test"
-    | "JEE Main"
-    | "JEE Advanced";
+    "Chapter Test" | "Part Test" | "Mock Test" | "JEE Main" | "JEE Advanced";
 
   totalMarks: number;
 
@@ -33,9 +22,7 @@ export interface ITest extends Document {
 
   testDate: Date;
 
-  status:
-    | "Pending Analysis"
-    | "Analyzed";
+  status: "Pending Analysis" | "Analyzed";
 
   notes: string;
 
@@ -52,11 +39,7 @@ const TestSchema = new Schema(
 
     subject: {
       type: String,
-      enum: [
-        "Physics",
-        "Chemistry",
-        "Maths",
-      ],
+      enum: ["Physics", "Chemistry", "Maths"],
       required: true,
     },
 
@@ -109,10 +92,7 @@ const TestSchema = new Schema(
 
     status: {
       type: String,
-      enum: [
-        "Pending Analysis",
-        "Analyzed",
-      ],
+      enum: ["Pending Analysis", "Analyzed"],
       default: "Pending Analysis",
     },
 
@@ -132,8 +112,4 @@ const TestSchema = new Schema(
   }
 );
 
-export default models.Test ||
-  mongoose.model<ITest>(
-    "Test",
-    TestSchema
-  );
+export default models.Test || mongoose.model<ITest>("Test", TestSchema);

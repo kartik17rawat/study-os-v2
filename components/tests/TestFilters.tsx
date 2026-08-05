@@ -7,10 +7,7 @@ interface Props {
   onChange: (filter: TestFilter) => void;
 }
 
-export default function TestFilters({
-  filter,
-  onChange,
-}: Props) {
+export default function TestFilters({ filter, onChange }: Props) {
   return (
     <div className="grid md:grid-cols-2 gap-4">
       <select

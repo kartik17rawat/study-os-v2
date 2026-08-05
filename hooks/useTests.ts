@@ -1,41 +1,65 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-import { testService } from "@/services/testService";
-import { Test, TestPayload } from "@/types/test";
+import {
+  useEffect,
+  useState,
+  useCallback,
+} from "react";
 
 import { useAuth } from "@/context/AuthContext";
+import { testService } from "@/services/testService";
+
+import {
+  Test,
+  TestPayload,
+} from "@/types/test";
 
 export function useTests() {
   const { token } = useAuth();
 
-  const [tests, setTests] = useState<Test[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [tests, setTests] =
+    useState<Test[]>([]);
 
-  async function fetchTests() {
-    if (!token) {
-      setTests([]);
-      setLoading(false);
-      return;
-    }
+  const [loading, setLoading] =
+    useState(true);
 
-    try {
-      const data = await testService.getTests();
-      setTests(data);
-    } catch (error) {
-      console.error("Fetch Tests Error:", error);
-    } finally {
-      setLoading(false);
-    }
-  }
+  const fetchTests = useCallback(
+    async () => {
+      if (!token) {
+        setTests([]);
+        setLoading(false);
+        return;
+      }
 
-  async function createTest(test: TestPayload) {
+      try {
+        const data =
+          await testService.getTests();
+
+        setTests(data);
+      } catch (error) {
+        console.error(
+          "Fetch Tests Error:",
+          error
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [token]
+  );
+
+  async function createTest(
+    test: TestPayload
+  ) {
     try {
       await testService.createTest(test);
+
       await fetchTests();
     } catch (error) {
-      console.error("Create Test Error:", error);
+      console.error(
+        "Create Test Error:",
+        error
+      );
     }
   }
 
@@ -44,25 +68,38 @@ export function useTests() {
     test: Partial<TestPayload>
   ) {
     try {
-      await testService.updateTest(id, test);
+      await testService.updateTest(
+        id,
+        test
+      );
+
       await fetchTests();
     } catch (error) {
-      console.error("Update Test Error:", error);
+      console.error(
+        "Update Test Error:",
+        error
+      );
     }
   }
 
-  async function deleteTest(id: string) {
+  async function deleteTest(
+    id: string
+  ) {
     try {
       await testService.deleteTest(id);
+
       await fetchTests();
     } catch (error) {
-      console.error("Delete Test Error:", error);
+      console.error(
+        "Delete Test Error:",
+        error
+      );
     }
   }
 
   useEffect(() => {
     fetchTests();
-  }, [token]);
+  }, [fetchTests]);
 
   return {
     tests,

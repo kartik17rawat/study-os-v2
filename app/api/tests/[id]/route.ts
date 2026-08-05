@@ -3,10 +3,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Test from "@/models/Test";
 
-import {
-  getTokenFromHeader,
-  verifyToken,
-} from "@/lib/auth";
+import { getTokenFromHeader, verifyToken } from "@/lib/auth";
 
 interface Params {
   params: Promise<{
@@ -14,16 +11,11 @@ interface Params {
   }>;
 }
 
-export async function PUT(
-  request: Request,
-  { params }: Params
-) {
+export async function PUT(request: Request, { params }: Params) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 
@@ -68,16 +60,11 @@ export async function PUT(
   }
 }
 
-export async function DELETE(
-  request: Request,
-  { params }: Params
-) {
+export async function DELETE(request: Request, { params }: Params) {
   try {
     await connectDB();
 
-    const token = getTokenFromHeader(
-      request.headers.get("authorization")
-    );
+    const token = getTokenFromHeader(request.headers.get("authorization"));
 
     const user = verifyToken(token);
 

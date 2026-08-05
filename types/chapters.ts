@@ -1,15 +1,8 @@
-export type ChapterSubject =
-  | "Physics"
-  | "Chemistry"
-  | "Maths";
+export type ChapterSubject = "Physics" | "Chemistry" | "Maths";
 
-export type ChapterStatus =
-  | "Not Started"
-  | "In Progress"
-  | "Completed";
+export type ChapterStatus = "Not Started" | "In Progress" | "Completed";
 
 export interface Chapter {
-
   id: string;
 
   subject: ChapterSubject;
@@ -29,21 +22,17 @@ export interface Chapter {
   createdAt: string;
 
   updatedAt: string;
-
 }
 
 export interface ChapterFilter {
-
   search: string;
 
   subject: string;
 
   status: string;
-
 }
 
 export interface ChapterStats {
-
   total: number;
 
   completed: number;
@@ -51,5 +40,4 @@ export interface ChapterStats {
   inProgress: number;
 
   pending: number;
-
 }

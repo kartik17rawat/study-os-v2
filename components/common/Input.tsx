@@ -2,17 +2,13 @@
 
 import { InputHTMLAttributes } from "react";
 
-interface Props
-  extends InputHTMLAttributes<HTMLInputElement> {
-
+interface Props extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
 
   error?: string;
-
 }
 
 export default function Input({
-
   label,
 
   error,
@@ -20,25 +16,12 @@ export default function Input({
   className = "",
 
   ...props
-
 }: Props) {
-
   return (
-
     <div className="space-y-2">
-
-      {label && (
-
-        <label className="text-sm font-medium">
-
-          {label}
-
-        </label>
-
-      )}
+      {label && <label className="text-sm font-medium">{label}</label>}
 
       <input
-
         {...props}
 
         className={`
@@ -55,18 +38,7 @@ export default function Input({
         `}
       />
 
-      {error && (
-
-        <p className="text-red-600 text-sm">
-
-          {error}
-
-        </p>
-
-      )}
-
+      {error && <p className="text-red-600 text-sm">{error}</p>}
     </div>
-
   );
-
 }

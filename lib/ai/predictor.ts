@@ -2,41 +2,40 @@ import { Task } from "@/types/task";
 import { Test } from "@/types/test";
 import { Revision } from "@/types/revision";
 
-export interface AIPrediction {
-  predictedProductivity: number;
-  weeklyTrend: "Improving" | "Stable" | "Declining";
-  burnoutRisk: "Low" | "Medium" | "High";
-  estimatedGoalCompletion: number;
-  message: string;
+export interface Prediction {
+  estimatedCompletion: number;
+  estimatedStudyHours: number;
+  confidence: number;
 }
 
 export function predictPerformance(
   tasks: Task[],
   tests: Test[],
   revisions: Revision[]
-): AIPrediction {
-  const completed = tasks.filter(
-    (task) => task.status === "Completed"
-  ).length;
+): Prediction {
+  const completed = tasks.filter((task) => task.status === "Completed").length;
 
-  const productivity =
-    tasks.length === 0
-      ? 0
-      : Math.round((completed / tasks.length) * 100);
+  const estimatedCompletion =
+    tasks.length === 0 ? 0 : Math.round((completed / tasks.length) * 100);
+
+  const estimatedStudyHours =
+    tasks.reduce((sum, task) => sum + (task.estimatedTime ?? 0), 0) / 60;
+
+  let confidence = 100;
+
+  if (tests.length > 0) {
+    confidence -= Math.min(tests.length * 2, 20);
+  }
+
+  if (revisions.length > 0) {
+    confidence += Math.min(revisions.length, 10);
+  }
+
+  confidence = Math.max(0, Math.min(100, confidence));
 
   return {
-    predictedProductivity: productivity,
-    weeklyTrend:
-      productivity >= 80
-        ? "Improving"
-        : productivity >= 50
-        ? "Stable"
-        : "Declining",
-    burnoutRisk: "Low",
-    estimatedGoalCompletion: productivity,
-    message:
-      productivity >= 75
-        ? "Excellent work!"
-        : "Stay consistent to reach your goals.",
+    estimatedCompletion,
+    estimatedStudyHours,
+    confidence,
   };
 }

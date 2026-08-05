@@ -6,9 +6,7 @@ interface AnalyticsCardsProps {
   analytics: DashboardAnalytics;
 }
 
-export default function AnalyticsCards({
-  analytics,
-}: AnalyticsCardsProps) {
+export default function AnalyticsCards({ analytics }: AnalyticsCardsProps) {
   const cards = [
     {
       title: "Tasks",
@@ -76,20 +74,14 @@ export default function AnalyticsCards({
           className={`${card.bg} rounded-xl shadow border p-5`}
         >
           <div className="flex justify-between items-center">
-            <span className="text-3xl">
-              {card.icon}
-            </span>
+            <span className="text-3xl">{card.icon}</span>
 
-            <span
-              className={`text-3xl font-bold ${card.color}`}
-            >
+            <span className={`text-3xl font-bold ${card.color}`}>
               {card.value}
             </span>
           </div>
 
-          <p className="mt-4 text-gray-600 font-medium">
-            {card.title}
-          </p>
+          <p className="mt-4 text-gray-600 font-medium">{card.title}</p>
         </div>
       ))}
     </div>

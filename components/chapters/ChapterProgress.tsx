@@ -7,39 +7,21 @@ interface Props {
   total: number;
 }
 
-export default function ChapterProgress({
-  completed,
-  total,
-}: Props) {
-
-  const percent =
-    total === 0
-      ? 0
-      : Math.round(
-          (completed / total) * 100
-        );
+export default function ChapterProgress({ completed, total }: Props) {
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
 
   return (
     <Card title="Overall Progress">
-
       <div className="w-full bg-gray-200 rounded-full h-4">
-
         <div
           className="bg-green-600 h-4 rounded-full"
           style={{
             width: `${percent}%`,
           }}
         />
-
       </div>
 
-      <h2 className="text-4xl font-bold mt-6">
-
-        {percent}%
-
-      </h2>
-
+      <h2 className="text-4xl font-bold mt-6">{percent}%</h2>
     </Card>
   );
-
 }

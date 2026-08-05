@@ -7,25 +7,19 @@ interface AddTestProps {
   onAdd: (test: TestPayload) => Promise<void>;
 }
 
-export default function AddTest({
-  onAdd,
-}: AddTestProps) {
+export default function AddTest({ onAdd }: AddTestProps) {
   const today = new Date().toISOString().split("T")[0];
 
   const [title, setTitle] = useState("");
 
-  const [subject, setSubject] = useState<
-    "Physics" | "Chemistry" | "Maths"
-  >("Physics");
+  const [subject, setSubject] = useState<"Physics" | "Chemistry" | "Maths">(
+    "Physics"
+  );
 
   const [chapter, setChapter] = useState("");
 
   const [type, setType] = useState<
-    | "Chapter Test"
-    | "Part Test"
-    | "Mock Test"
-    | "JEE Main"
-    | "JEE Advanced"
+    "Chapter Test" | "Part Test" | "Mock Test" | "JEE Main" | "JEE Advanced"
   >("Chapter Test");
 
   const [totalMarks, setTotalMarks] = useState(300);
@@ -91,10 +85,7 @@ export default function AddTest({
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 space-y-4">
-
-      <h2 className="text-2xl font-bold">
-        📝 Add Test
-      </h2>
+      <h2 className="text-2xl font-bold">📝 Add Test</h2>
 
       <input
         className="border rounded-lg p-3 w-full"
@@ -107,12 +98,7 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         value={subject}
         onChange={(e) =>
-          setSubject(
-            e.target.value as
-              | "Physics"
-              | "Chemistry"
-              | "Maths"
-          )
+          setSubject(e.target.value as "Physics" | "Chemistry" | "Maths")
         }
       >
         <option>Physics</option>
@@ -153,9 +139,7 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         placeholder="Total Marks"
         value={totalMarks}
-        onChange={(e) =>
-          setTotalMarks(Number(e.target.value))
-        }
+        onChange={(e) => setTotalMarks(Number(e.target.value))}
       />
 
       <input
@@ -163,9 +147,7 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         placeholder="Obtained Marks"
         value={obtainedMarks}
-        onChange={(e) =>
-          setObtainedMarks(Number(e.target.value))
-        }
+        onChange={(e) => setObtainedMarks(Number(e.target.value))}
       />
 
       <input
@@ -173,9 +155,7 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         placeholder="Accuracy (%)"
         value={accuracy}
-        onChange={(e) =>
-          setAccuracy(Number(e.target.value))
-        }
+        onChange={(e) => setAccuracy(Number(e.target.value))}
       />
 
       <input
@@ -183,9 +163,7 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         placeholder="Rank"
         value={rank}
-        onChange={(e) =>
-          setRank(Number(e.target.value))
-        }
+        onChange={(e) => setRank(Number(e.target.value))}
       />
 
       <input
@@ -193,18 +171,14 @@ export default function AddTest({
         className="border rounded-lg p-3 w-full"
         placeholder="Duration (minutes)"
         value={duration}
-        onChange={(e) =>
-          setDuration(Number(e.target.value))
-        }
+        onChange={(e) => setDuration(Number(e.target.value))}
       />
 
       <input
         type="date"
         className="border rounded-lg p-3 w-full"
         value={testDate}
-        onChange={(e) =>
-          setTestDate(e.target.value)
-        }
+        onChange={(e) => setTestDate(e.target.value)}
       />
 
       <textarea
@@ -212,9 +186,7 @@ export default function AddTest({
         rows={4}
         placeholder="Notes"
         value={notes}
-        onChange={(e) =>
-          setNotes(e.target.value)
-        }
+        onChange={(e) => setNotes(e.target.value)}
       />
 
       <button
@@ -224,7 +196,6 @@ export default function AddTest({
       >
         {loading ? "Saving..." : "Add Test"}
       </button>
-
     </div>
   );
 }

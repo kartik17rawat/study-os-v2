@@ -7,13 +7,9 @@ interface Props {
   onChange: (filter: RevisionFilter) => void;
 }
 
-export default function RevisionFilters({
-  filter,
-  onChange,
-}: Props) {
+export default function RevisionFilters({ filter, onChange }: Props) {
   return (
     <div className="grid md:grid-cols-3 gap-4">
-
       <input
         className="border rounded-xl p-3"
         placeholder="Search Topic..."
@@ -32,7 +28,7 @@ export default function RevisionFilters({
         onChange={(e) =>
           onChange({
             ...filter,
-            subject: e.target.value,
+            subject: e.target.value as RevisionFilter["subject"],
           })
         }
       >
@@ -48,7 +44,7 @@ export default function RevisionFilters({
         onChange={(e) =>
           onChange({
             ...filter,
-            difficulty: e.target.value,
+            difficulty: e.target.value as RevisionFilter["difficulty"],
           })
         }
       >
@@ -57,7 +53,6 @@ export default function RevisionFilters({
         <option value="Medium">Medium</option>
         <option value="Hard">Hard</option>
       </select>
-
     </div>
   );
 }

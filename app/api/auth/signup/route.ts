@@ -8,8 +8,7 @@ export async function POST(request: Request) {
   try {
     await connectDB();
 
-    const { name, email, password } =
-      await request.json();
+    const { name, email, password } = await request.json();
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -22,10 +21,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const existingUser =
-      await User.findOne({
-        email,
-      });
+    const existingUser = await User.findOne({
+      email,
+    });
 
     if (existingUser) {
       return NextResponse.json(
@@ -38,20 +36,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const hashedPassword =
-      await bcrypt.hash(password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user =
-      await User.create({
-        name,
-        email,
-        password: hashedPassword,
-      });
+    const user = await User.create({
+      name,
+      email,
+      password: hashedPassword,
+    });
 
     return NextResponse.json(
       {
-        message:
-          "User created successfully",
+        message: "User created successfully",
         user,
       },
       {

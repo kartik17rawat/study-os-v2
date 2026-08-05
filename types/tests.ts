@@ -1,16 +1,8 @@
-export type TestSubject =
-  | "Physics"
-  | "Chemistry"
-  | "Maths";
+export type TestSubject = "Physics" | "Chemistry" | "Maths";
 
-export type TestType =
-  | "Chapter Test"
-  | "Mock Test"
-  | "Part Test"
-  | "Full Test";
+export type TestType = "Chapter Test" | "Mock Test" | "Part Test" | "Full Test";
 
 export interface Test {
-
   id: string;
 
   title: string;
@@ -42,21 +34,17 @@ export interface Test {
   createdAt: string;
 
   updatedAt: string;
-
 }
 
 export interface TestFilter {
-
   search: string;
 
   subject: string;
 
   type: string;
-
 }
 
 export interface TestStats {
-
   total: number;
 
   completed: number;
@@ -70,5 +58,4 @@ export interface TestStats {
   lowest: number;
 
   averageAccuracy: number;
-
 }

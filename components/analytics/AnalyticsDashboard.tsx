@@ -1,84 +1,38 @@
 "use client";
 
-import AnalyticsCards from "./AnalyticsCards";
-import StudyHoursChart from "./StudyHoursChart";
+import WeeklyChart from "./WeeklyChart";
 import SubjectChart from "./SubjectChart";
-import TestPerformanceChart from "./TestPerformanceChart";
-import RevisionChart from "./RevisionChart";
-import HeatMap from "./HeatMap";
-import WeakTopics from "./WeakTopics";
-
-import { useAnalyticsDashboard } from "@/hooks/useAnalyticsDashboard";
+import StudyHeatmap from "./StudyHeatmap";
+import AnalyticsStats from "./AnalyticsStats";
 
 export default function AnalyticsDashboard() {
-  const {
-    analytics,
-    loading,
-    tests,
-    revisions,
-  } = useAnalyticsDashboard();
-
-  if (loading) {
-    return (
-      <div className="bg-white rounded-xl shadow p-8 text-center">
-        <h2 className="text-2xl font-bold">
-          Loading Analytics...
-        </h2>
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-8">
+      {/* Header */}
 
-      <AnalyticsCards
-        analytics={analytics}
-      />
+      <div className="rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 p-8 text-white shadow-xl">
+        <h1 className="text-4xl font-bold">📊 Study Analytics</h1>
 
-      <div className="grid lg:grid-cols-2 gap-8">
-
-        <StudyHoursChart
-          weeklyStudyHours={
-            analytics.weeklyStudyHours
-          }
-        />
-
-        <SubjectChart
-          subjectStats={
-            analytics.subjectStats
-          }
-        />
-
+        <p className="mt-2 text-blue-100">
+          Track your study performance and improve your preparation every day.
+        </p>
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8">
+      {/* Charts */}
 
-        <TestPerformanceChart
-          tests={tests}
-        />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <WeeklyChart />
 
-        <RevisionChart
-          revisions={revisions}
-        />
-
+        <SubjectChart />
       </div>
 
-      <div className="grid lg:grid-cols-2 gap-8">
+      {/* Heatmap */}
 
-        <HeatMap
-          weeklyStudyHours={
-            analytics.weeklyStudyHours
-          }
-        />
+      <StudyHeatmap />
 
-        <WeakTopics
-          weakTopics={
-            analytics.weakTopics
-          }
-        />
+      {/* Statistics */}
 
-      </div>
-
+      <AnalyticsStats />
     </div>
   );
 }

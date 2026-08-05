@@ -10,63 +10,31 @@ import {
   CartesianGrid,
 } from "recharts";
 
-interface WeeklyStudyChartProps {
+interface Props {
   data: {
     day: string;
     hours: number;
   }[];
 }
 
-export default function WeeklyStudyChart({
-  data,
-}: WeeklyStudyChartProps) {
+export default function WeeklyStudyChart({ data }: Props) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg border p-6">
+    <div className="bg-white rounded-2xl shadow p-6">
+      <h2 className="text-2xl font-bold mb-5">📊 Weekly Study Hours</h2>
 
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold">
-          📊 Weekly Study Hours
-        </h2>
+      <ResponsiveContainer width="100%" height={300}>
+        <BarChart data={data}>
+          <CartesianGrid strokeDasharray="3 3" />
 
-        <p className="text-gray-500 mt-1">
-          Your study time over the last 7 days
-        </p>
-      </div>
+          <XAxis dataKey="day" />
 
-      <div className="h-80">
+          <YAxis />
 
-        <ResponsiveContainer
-          width="100%"
-          height="100%"
-        >
+          <Tooltip />
 
-          <BarChart data={data}>
-
-            <CartesianGrid strokeDasharray="3 3" />
-
-            <XAxis dataKey="day" />
-
-            <YAxis
-              label={{
-                value: "Hours",
-                angle: -90,
-                position: "insideLeft",
-              }}
-            />
-
-            <Tooltip />
-
-            <Bar
-              dataKey="hours"
-              radius={[10, 10, 0, 0]}
-            />
-
-          </BarChart>
-
-        </ResponsiveContainer>
-
-      </div>
-
+          <Bar dataKey="hours" radius={[8, 8, 0, 0]} fill="#2563eb" />
+        </BarChart>
+      </ResponsiveContainer>
     </div>
   );
 }

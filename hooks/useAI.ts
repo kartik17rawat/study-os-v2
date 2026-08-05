@@ -12,51 +12,26 @@ import { generateInsights } from "@/lib/ai/analytics";
 import { predictPerformance } from "@/lib/ai/predictor";
 
 export function useAI() {
-  const {
-    tasks,
-    loading: tasksLoading,
-  } = useTasks();
+  const { tasks, loading: tasksLoading } = useTasks();
 
-  const {
-    tests,
-    loading: testsLoading,
-  } = useTests();
+  const { tests, loading: testsLoading } = useTests();
 
-  const {
-    revisions,
-    loading: revisionsLoading,
-  } = useRevisions();
+  const { revisions, loading: revisionsLoading } = useRevisions();
 
   const dailyPlan = useMemo(() => {
-    return generateDailyPlan(
-      tasks,
-      tests,
-      revisions
-    );
+    return generateDailyPlan(tasks, tests, revisions);
   }, [tasks, tests, revisions]);
 
   const recommendations = useMemo(() => {
-    return generateRecommendations(
-      tasks,
-      tests,
-      revisions
-    );
+    return generateRecommendations(tasks, tests, revisions);
   }, [tasks, tests, revisions]);
 
   const insights = useMemo(() => {
-    return generateInsights(
-      tasks,
-      tests,
-      revisions
-    );
+    return generateInsights(tasks, tests, revisions);
   }, [tasks, tests, revisions]);
 
   const prediction = useMemo(() => {
-    return predictPerformance(
-      tasks,
-      tests,
-      revisions
-    );
+    return predictPerformance(tasks, tests, revisions);
   }, [tasks, tests, revisions]);
 
   return {
@@ -69,9 +44,6 @@ export function useAI() {
     tests,
     revisions,
 
-    loading:
-      tasksLoading ||
-      testsLoading ||
-      revisionsLoading,
+    loading: tasksLoading || testsLoading || revisionsLoading,
   };
 }

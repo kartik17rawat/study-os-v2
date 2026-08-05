@@ -1,5 +1,6 @@
 "use client";
 
+import DashboardHeader from "./DashboardHeader";
 import DashboardGrid from "./DashboardGrid";
 import StatsCards from "./StatsCards";
 import TodayFocus from "./TodayFocus";
@@ -30,59 +31,48 @@ export default function Dashboard({
   chemistry,
   maths,
 }: DashboardProps) {
-
-  const pendingTasks =
-    totalTasks - completedTasks;
+  const pendingTasks = totalTasks - completedTasks;
 
   return (
-
     <div className="space-y-6">
+      {/* Dashboard Hero */}
+      <DashboardHeader />
 
+      {/* Today's Focus */}
       <TodayFocus
         totalTasks={totalTasks}
         completedTasks={completedTasks}
         studyMinutes={studyMinutes}
       />
 
+      {/* Statistics */}
       <StatsCards
         total={totalTasks}
         completed={completedTasks}
         pending={pendingTasks}
       />
 
-      <ProgressBar
-        completed={completedTasks}
-        total={totalTasks}
-      />
+      {/* Overall Progress */}
+      <ProgressBar completed={completedTasks} total={totalTasks} />
 
+      {/* Dashboard Layout */}
       <DashboardGrid
-
         left={
-
           <>
-
             <SubjectProgress
-              physics={physics}
-              chemistry={chemistry}
-              maths={maths}
+              subjectProgress={{
+                Physics: physics,
+                Chemistry: chemistry,
+                Maths: maths,
+              }}
             />
 
-            <WeeklyProgress
-              hours={[6,7,5,8,9,4,7]}
-            />
-
+            <WeeklyProgress hours={[6, 7, 5, 8, 9, 4, 7]} />
           </>
-
         }
-
         right={
-
           <>
-
-            <DailyGoal
-              completed={completedTasks}
-              target={10}
-            />
+            <DailyGoal completed={completedTasks} target={10} />
 
             <StreakCard />
 
@@ -93,15 +83,9 @@ export default function Dashboard({
             <TodaysRevisions />
 
             <UpcomingTests />
-
           </>
-
         }
-
       />
-
     </div>
-
   );
-
 }

@@ -24,28 +24,16 @@ export default function Card({
       {(title || subtitle) && (
         <div className="border-b px-6 py-5">
           {title && (
-            <h2 className="text-xl font-bold text-gray-900">
-              {title}
-            </h2>
+            <h2 className="text-xl font-bold text-gray-900">{title}</h2>
           )}
 
-          {subtitle && (
-            <p className="mt-1 text-sm text-gray-500">
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="mt-1 text-sm text-gray-500">{subtitle}</p>}
         </div>
       )}
 
-      <div className="p-6">
-        {children}
-      </div>
+      <div className="p-6">{children}</div>
 
-      {footer && (
-        <div className="border-t px-6 py-4">
-          {footer}
-        </div>
-      )}
+      {footer && <div className="border-t px-6 py-4">{footer}</div>}
     </div>
   );
 }

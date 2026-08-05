@@ -7,17 +7,12 @@ interface Props {
   stats: Stats;
 }
 
-export default function TestStats({
-  stats,
-}: Props) {
+export default function TestStats({ stats }: Props) {
   return (
     <div className="grid md:grid-cols-4 gap-5">
-
       <Card>
         <p className="text-gray-500">Total Tests</p>
-        <h2 className="text-4xl font-bold text-blue-600 mt-2">
-          {stats.total}
-        </h2>
+        <h2 className="text-4xl font-bold text-blue-600 mt-2">{stats.total}</h2>
       </Card>
 
       <Card>
@@ -40,7 +35,6 @@ export default function TestStats({
           {stats.highest}%
         </h2>
       </Card>
-
     </div>
   );
 }

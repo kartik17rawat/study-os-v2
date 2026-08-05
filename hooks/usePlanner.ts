@@ -1,225 +1,79 @@
 "use client";
 
-import {
+import { useEffect, useMemo, useState } from "react";
 
-  useEffect,
+import { PlannerTask, PlannerFilter } from "@/types/planner";
 
-  useMemo,
+import { calculatePlannerStats } from "@/utils/planner";
 
-  useState,
-
-} from "react";
-
-import {
-
-  PlannerTask,
-
-  PlannerFilter,
-
-} from "@/types/planner";
-
-import {
-
-  calculatePlannerStats,
-
-} from "@/utils/planner";
-
-import {
-
-  loadPlanner,
-
-  savePlanner,
-
-} from "@/utils/plannerStorage";
+import { loadPlanner, savePlanner } from "@/utils/plannerStorage";
 
 export function usePlanner() {
+  const [tasks, setTasks] = useState<PlannerTask[]>([]);
 
-  const [
+  const [filter, setFilter] = useState<PlannerFilter>({
+    search: "",
 
-    tasks,
+    subject: "",
 
-    setTasks,
+    priority: "",
 
-  ] = useState<
-    PlannerTask[]
-  >([]);
-
-  const [
-
-    filter,
-
-    setFilter,
-
-  ] =
-    useState<PlannerFilter>({
-
-      search: "",
-
-      subject: "",
-
-      priority: "",
-
-      status: "",
-
-    });
+    status: "",
+  });
 
   useEffect(() => {
-
-    setTasks(
-      loadPlanner()
-    );
-
+    setTasks(loadPlanner());
   }, []);
 
   useEffect(() => {
-
-    savePlanner(
-      tasks
-    );
-
+    savePlanner(tasks);
   }, [tasks]);
 
-  function addTask(
-
-    task: PlannerTask
-
-  ) {
-
-    setTasks(prev => [
-
-      ...prev,
-
-      task,
-
-    ]);
-
+  function addTask(task: PlannerTask) {
+    setTasks((prev) => [...prev, task]);
   }
 
-  function deleteTask(
-
-    id: string
-
-  ) {
-
-    setTasks(prev =>
-
-      prev.filter(
-
-        task =>
-          task.id !== id
-
-      )
-
-    );
-
+  function deleteTask(id: string) {
+    setTasks((prev) => prev.filter((task) => task.id !== id));
   }
 
-  function toggleTask(
-
-    id: string
-
-  ) {
-
-    setTasks(prev =>
-
-      prev.map(task =>
-
+  function toggleTask(id: string) {
+    setTasks((prev) =>
+      prev.map((task) =>
         task.id === id
-
           ? {
-
               ...task,
 
-              completed:
-                !task.completed,
+              completed: !task.completed,
 
-              status:
-                task.completed
-
-                  ? "Pending"
-
-                  : "Completed",
-
+              status: task.completed ? "Pending" : "Completed",
             }
-
           : task
-
       )
-
     );
-
   }
 
-  const filteredTasks =
-    useMemo(() => {
+  const filteredTasks = useMemo(() => {
+    return tasks.filter((task) => {
+      if (
+        filter.search &&
+        !task.task.toLowerCase().includes(filter.search.toLowerCase())
+      )
+        return false;
 
-      return tasks.filter(
-        task => {
+      if (filter.subject && task.subject !== filter.subject) return false;
 
-          if (
+      if (filter.priority && task.priority !== filter.priority) return false;
 
-            filter.search &&
+      if (filter.status && task.status !== filter.status) return false;
 
-            !task.task
-              .toLowerCase()
-              .includes(
-                filter.search.toLowerCase()
-              )
+      return true;
+    });
+  }, [tasks, filter]);
 
-          )
-            return false;
-
-          if (
-
-            filter.subject &&
-
-            task.subject !==
-              filter.subject
-
-          )
-            return false;
-
-          if (
-
-            filter.priority &&
-
-            task.priority !==
-              filter.priority
-
-          )
-            return false;
-
-          if (
-
-            filter.status &&
-
-            task.status !==
-              filter.status
-
-          )
-            return false;
-
-          return true;
-
-        }
-
-      );
-
-    }, [
-
-      tasks,
-
-      filter,
-
-    ]);
-
-  const stats =
-    calculatePlannerStats(
-      tasks
-    );
+  const stats = calculatePlannerStats(tasks);
 
   return {
-
     tasks,
 
     filteredTasks,
@@ -235,7 +89,5 @@ export function usePlanner() {
     deleteTask,
 
     toggleTask,
-
   };
-
 }

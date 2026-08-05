@@ -29,11 +29,7 @@ export function generateDailyPlan(
         chapter: task.chapter,
         type: "Task",
         priority:
-          task.priority === "High"
-            ? 100
-            : task.priority === "Medium"
-            ? 70
-            : 40,
+          task.priority === "High" ? 100 : task.priority === "Medium" ? 70 : 40,
         estimatedMinutes: task.estimatedTime ?? 60,
         reason: "Pending study task",
       });

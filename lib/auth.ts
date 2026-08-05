@@ -17,9 +17,7 @@ export function verifyToken(token: string): JwtPayload {
   }
 }
 
-export function getTokenFromHeader(
-  authorization: string | null
-): string {
+export function getTokenFromHeader(authorization: string | null): string {
   if (!authorization) {
     throw new Error("Authorization header missing");
   }

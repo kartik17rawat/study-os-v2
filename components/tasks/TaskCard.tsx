@@ -10,14 +10,9 @@ import EditTaskModal from "./EditTaskModal";
 interface TaskCardProps {
   task: Task;
 
-  updateTask: (
-    id: string,
-    task: Partial<TaskPayload>
-  ) => Promise<void>;
+  updateTask: (id: string, task: Partial<TaskPayload>) => Promise<void>;
 
-  deleteTask: (
-    id: string
-  ) => Promise<void>;
+  deleteTask: (id: string) => Promise<void>;
 }
 
 export default function TaskCard({
@@ -25,9 +20,7 @@ export default function TaskCard({
   updateTask,
   deleteTask,
 }: TaskCardProps) {
-
-  const [isEditing, setIsEditing] =
-    useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   const priorityColor = {
     High: "bg-red-500",
@@ -41,39 +34,25 @@ export default function TaskCard({
   };
 
   async function handleDelete() {
-    if (
-      !window.confirm(
-        "Delete this task?"
-      )
-    )
-      return;
+    if (!window.confirm("Delete this task?")) return;
 
     await deleteTask(task._id);
   }
 
   async function handleToggle() {
     await updateTask(task._id, {
-      status:
-        task.status === "Pending"
-          ? "Completed"
-          : "Pending",
+      status: task.status === "Pending" ? "Completed" : "Pending",
     });
   }
 
   return (
     <>
       <div className="bg-white rounded-xl shadow p-5 border hover:shadow-lg transition">
-
         <div className="flex justify-between items-start">
-
           <div>
-            <h2 className="text-xl font-bold">
-              {task.title}
-            </h2>
+            <h2 className="text-xl font-bold">{task.title}</h2>
 
-            <p className="text-gray-500">
-              {task.subject}
-            </p>
+            <p className="text-gray-500">{task.subject}</p>
           </div>
 
           <span
@@ -81,25 +60,16 @@ export default function TaskCard({
           >
             {task.priority}
           </span>
-
         </div>
 
         <div className="mt-4 space-y-2">
-
           <p>
-            <strong>
-              📖 Chapter:
-            </strong>{" "}
-            {task.chapter}
+            <strong>📖 Chapter:</strong> {task.chapter}
           </p>
 
           <p>
-            <strong>
-              📅 Due:
-            </strong>{" "}
-            {new Date(
-              task.dueDate
-            ).toLocaleDateString()}
+            <strong>📅 Due:</strong>{" "}
+            {new Date(task.dueDate).toLocaleDateString()}
           </p>
 
           <span
@@ -107,52 +77,37 @@ export default function TaskCard({
           >
             {task.status}
           </span>
-
         </div>
 
         <div className="flex gap-3 mt-5">
-
           <button
-            onClick={() =>
-              setIsEditing(true)
-            }
+            onClick={() => setIsEditing(true)}
             className="bg-blue-600 text-white px-4 py-2 rounded-lg"
           >
             Edit
           </button>
 
           <button
-            onClick={
-              handleToggle
-            }
+            onClick={handleToggle}
             className="bg-green-600 text-white px-4 py-2 rounded-lg"
           >
-            {task.status ===
-            "Pending"
-              ? "Complete"
-              : "Undo"}
+            {task.status === "Pending" ? "Complete" : "Undo"}
           </button>
 
           <button
-            onClick={
-              handleDelete
-            }
+            onClick={handleDelete}
             className="bg-red-600 text-white px-4 py-2 rounded-lg"
           >
             Delete
           </button>
-
         </div>
-
       </div>
 
       {isEditing && (
         <EditTaskModal
           task={task}
           onSave={updateTask}
-          onClose={() =>
-            setIsEditing(false)
-          }
+          onClose={() => setIsEditing(false)}
         />
       )}
     </>

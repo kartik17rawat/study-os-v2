@@ -3,47 +3,29 @@
 import { ReactNode } from "react";
 
 interface Props {
-
   children: ReactNode;
 
-  color?:
-    | "blue"
-    | "green"
-    | "red"
-    | "yellow"
-    | "gray";
-
+  color?: "blue" | "green" | "red" | "yellow" | "gray";
 }
 
 export default function Badge({
-
   children,
 
   color = "blue",
-
 }: Props) {
-
   const colors = {
+    blue: "bg-blue-100 text-blue-700",
 
-    blue:
-      "bg-blue-100 text-blue-700",
+    green: "bg-green-100 text-green-700",
 
-    green:
-      "bg-green-100 text-green-700",
+    red: "bg-red-100 text-red-700",
 
-    red:
-      "bg-red-100 text-red-700",
+    yellow: "bg-yellow-100 text-yellow-700",
 
-    yellow:
-      "bg-yellow-100 text-yellow-700",
-
-    gray:
-      "bg-gray-100 text-gray-700",
-
+    gray: "bg-gray-100 text-gray-700",
   };
 
   return (
-
     <span
       className={`
         px-3
@@ -54,11 +36,7 @@ export default function Badge({
         ${colors[color]}
       `}
     >
-
       {children}
-
     </span>
-
   );
-
 }

@@ -17,17 +17,9 @@ export default function ExportButtons() {
 
     pdf.text(`Date: ${report.date}`, 20, 40);
 
-    pdf.text(
-      `Tasks: ${report.completedTasks}/${report.totalTasks}`,
-      20,
-      55
-    );
+    pdf.text(`Tasks: ${report.completedTasks}/${report.totalTasks}`, 20, 55);
 
-    pdf.text(
-      `Tests: ${report.completedTests}/${report.totalTests}`,
-      20,
-      70
-    );
+    pdf.text(`Tests: ${report.completedTests}/${report.totalTests}`, 20, 70);
 
     pdf.text(
       `Revisions: ${report.completedRevisions}/${report.totalRevisions}`,
@@ -35,35 +27,15 @@ export default function ExportButtons() {
       85
     );
 
-    pdf.text(
-      `Study Time: ${report.studyMinutes} min`,
-      20,
-      100
-    );
+    pdf.text(`Study Time: ${report.studyMinutes} min`, 20, 100);
 
-    pdf.text(
-      `Productivity: ${report.productivity}%`,
-      20,
-      115
-    );
+    pdf.text(`Productivity: ${report.productivity}%`, 20, 115);
 
-    pdf.text(
-      `Study Streak: ${report.studyStreak} days`,
-      20,
-      130
-    );
+    pdf.text(`Study Streak: ${report.studyStreak} days`, 20, 130);
 
-    pdf.text(
-      `Strongest Subject: ${report.strongestSubject}`,
-      20,
-      145
-    );
+    pdf.text(`Strongest Subject: ${report.strongestSubject}`, 20, 145);
 
-    pdf.text(
-      `Weakest Subject: ${report.weakestSubject}`,
-      20,
-      160
-    );
+    pdf.text(`Weakest Subject: ${report.weakestSubject}`, 20, 160);
 
     pdf.save("Study-Report.pdf");
   }
@@ -89,7 +61,6 @@ Weakest Subject,${report.weakestSubject}`;
 
   return (
     <div className="flex gap-4">
-
       <button
         onClick={exportPDF}
         className="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-xl"
@@ -103,7 +74,6 @@ Weakest Subject,${report.weakestSubject}`;
       >
         📊 Export CSV
       </button>
-
     </div>
   );
 }

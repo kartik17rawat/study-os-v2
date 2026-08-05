@@ -16,13 +16,8 @@ export function loadHistory(): HistoryRecord[] {
   }
 }
 
-export function saveHistory(
-  history: HistoryRecord[]
-) {
+export function saveHistory(history: HistoryRecord[]) {
   if (typeof window === "undefined") return;
 
-  localStorage.setItem(
-    KEY,
-    JSON.stringify(history)
-  );
+  localStorage.setItem(KEY, JSON.stringify(history));
 }

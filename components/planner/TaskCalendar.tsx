@@ -1,21 +1,13 @@
 "use client";
 
-import Card from "@/components/common/Card";
+import Calendar from "@/components/calendar/Calendar";
 
 export default function TaskCalendar() {
-
   return (
+    <div className="space-y-4">
+      <h2 className="text-2xl font-bold">📅 Planner Calendar</h2>
 
-    <Card title="Planner Calendar">
-
-      <div className="h-64 flex items-center justify-center text-gray-500">
-
-        Calendar Module
-
-      </div>
-
-    </Card>
-
+      <Calendar />
+    </div>
   );
-
 }

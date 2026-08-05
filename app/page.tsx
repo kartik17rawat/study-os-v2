@@ -2,16 +2,10 @@
 
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import MainLayout from "@/components/layout/MainLayout";
+
 import DashboardGrid from "@/components/dashboard/DashboardGrid";
-import WeeklyStudyChart from "@/components/charts/WeeklyStudyChart";
 import TodayFocus from "@/components/dashboard/TodayFocus";
 import StatsCards from "@/components/dashboard/StatsCards";
-import SubjectProgressChart from "@/components/charts/SubjectProgressChart";
-import TaskList from "@/components/tasks/TaskList";
-import AddTask from "@/components/tasks/AddTask";
-import ProductivityChart from "@/components/charts/ProductivityChart";
-import Calendar from "@/components/calendar/Calendar";
-
 import ProductivityScore from "@/components/dashboard/ProductivityScore";
 import PomodoroTimer from "@/components/dashboard/PomodoroTimer";
 
@@ -22,157 +16,114 @@ import StudyStreak from "@/components/dashboard/widgets/StudyStreak";
 import GoalProgress from "@/components/dashboard/widgets/GoalProgress";
 import DailySummary from "@/components/dashboard/widgets/DailySummary";
 
-import { useTasks } from "@/hooks/useTasks";
-import { useDashboard } from "@/hooks/useDashboard";
+import Calendar from "@/components/calendar/Calendar";
 import AnalyticsDashboard from "@/components/analytics/AnalyticsDashboard";
-import smartRevisionQueue from "@/components/revision/SmartRevisionQueue";
-import NotificationList from "@/components/notifications/NotificationList";
 
-import ReportCard from "@/components/reports/ReportCard";
+import WeeklyStudyChart from "@/components/charts/WeeklyStudyChart";
+import SubjectPieChart from "@/components/charts/SubjectPieChart";
+import ProductivityChart from "@/components/charts/ProductivityChart";
+
+import TaskList from "@/components/tasks/TaskList";
+import AddTask from "@/components/tasks/AddTask";
 
 import SmartRevisionQueue from "@/components/revision/SmartRevisionQueue";
+import NotificationList from "@/components/notifications/NotificationList";
+import ReportCard from "@/components/reports/ReportCard";
+import AIStudyCoach from "@/components/ai/AIStudyCoach";
+
+import { useTasks } from "@/hooks/useTasks";
+import { useDashboard } from "@/hooks/useDashboard";
+import { useAnalytics } from "@/hooks/useAnalytics";
+import { useChartData } from "@/hooks/useChartData";
 
 export default function Home() {
-  const {
-    tasks,
-    loading,
-    createTask,
-    updateTask,
-    deleteTask,
-  } = useTasks();
+  const { tasks, loading, addTask, updateTask, deleteTask } = useTasks();
 
-  const {
-    dashboard,
-    tests,
-    revisions,
-  } = useDashboard();
+  const { dashboard } = useDashboard();
 
-  const completed = tasks.filter(
-    (task) => task.status === "Completed"
-  ).length;
+  const analytics = useAnalytics();
 
-  const pending = tasks.filter(
-    (task) => task.status === "Pending"
-  ).length;
+  const chartData = useChartData();
 
   return (
     <ProtectedRoute>
       <MainLayout>
-
         <TodayFocus
           totalTasks={dashboard.totalTasks}
           completedTasks={dashboard.completedTasks}
           studyMinutes={dashboard.todayStudyMinutes}
         />
 
-        <DashboardGrid
+        <AIStudyCoach />
 
+        <DashboardGrid
           left={
             <>
-
               <StatsCards
-                total={dashboard.totalTasks}
-                completed={dashboard.completedTasks}
-                pending={pending}
+                total={analytics.totalTasks}
+                completed={analytics.completedTasks}
+                pending={analytics.pendingTasks}
               />
 
-              <TodayTasks
-                tasks={dashboard.todayTasks}
-              />
+              <TodayTasks tasks={dashboard.todayTasks} />
 
               <Calendar />
 
               <AnalyticsDashboard />
 
-<SmartRevisionQueue />
-
-<TaskList
-  tasks={tasks}
-  loading={loading}
-  updateTask={updateTask}
-  deleteTask={deleteTask}
-/>
+              <TaskList
+                tasks={tasks}
+                loading={loading}
+                updateTask={updateTask}
+                deleteTask={deleteTask}
+              />
             </>
           }
-
           right={
             <>
+              <DailySummary
+                todayStudyMinutes={dashboard.todayStudyMinutes}
+                totalTasks={dashboard.totalTasks}
+                completedTasks={dashboard.completedTasks}
+                totalTests={dashboard.totalTests}
+                totalRevisions={dashboard.totalRevisions}
+              />
 
-             <DailySummary
-  todayStudyMinutes={dashboard.todayStudyMinutes}
-  totalTasks={dashboard.totalTasks}
-  completedTasks={dashboard.completedTasks}
-  totalTests={dashboard.totalTests}
-  totalRevisions={dashboard.totalRevisions}
-/>
+              <ProductivityScore />
 
-<ProductivityScore />
-
-<GoalProgress
-  completed={dashboard.completedTasks}
-  target={dashboard.totalTasks || 1}
-/>
               <GoalProgress
                 completed={dashboard.completedTasks}
                 target={dashboard.totalTasks || 1}
               />
 
-              <StudyStreak
-                streak={dashboard.studyStreak}
-              />
+              <StudyStreak streak={dashboard.studyStreak} />
 
-              <UpcomingTests
-                tests={dashboard.upcomingTests}
-              />
+              <UpcomingTests tests={dashboard.upcomingTests} />
 
-              <UpcomingRevisions
-                revisions={dashboard.upcomingRevisions}
-              />
+              <UpcomingRevisions revisions={dashboard.upcomingRevisions} />
 
               <PomodoroTimer />
 
-<NotificationList />
-<SmartRevisionQueue />
-<ReportCard />
+              <NotificationList />
 
-              <AddTask
-                onAdd={createTask}
+              <SmartRevisionQueue />
+
+              <ReportCard />
+
+              <AddTask onAdd={addTask} />
+
+              <WeeklyStudyChart data={chartData.weeklyHours} />
+
+              <SubjectPieChart
+                physics={analytics.physics}
+                chemistry={analytics.chemistry}
+                maths={analytics.maths}
               />
-<WeeklyStudyChart
-  data={[
-    { day: "Mon", hours: 5 },
-    { day: "Tue", hours: 7 },
-    { day: "Wed", hours: 4 },
-    { day: "Thu", hours: 8 },
-    { day: "Fri", hours: 6 },
-    { day: "Sat", hours: 9 },
-    { day: "Sun", hours: 5 },
-  ]}
-/>
-<SubjectProgressChart
-  physics={70}
-  chemistry={50}
-  maths={85}
-/>  
-<ProductivityChart
-  data={[
-    { day: "Mon", productivity: 65 },
-    { day: "Tue", productivity: 82 },
-    { day: "Wed", productivity: 70 },
-    { day: "Thu", productivity: 90 },
-    { day: "Fri", productivity: 74 },
-    { day: "Sat", productivity: 96 },
-    { day: "Sun", productivity: 80 },
-  ]}
-/>
 
-
-
+              <ProductivityChart data={chartData.productivity} />
             </>
           }
-
         />
-
       </MainLayout>
     </ProtectedRoute>
   );
