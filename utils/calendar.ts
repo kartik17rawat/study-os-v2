@@ -15,14 +15,13 @@ export function getCalendarDays(currentMonth: Date): CalendarDay[] {
   const lastDay = new Date(year, month + 1, 0);
 
   const startDay = firstDay.getDay();
-
   const daysInMonth = lastDay.getDate();
 
   const today = new Date();
 
   const days: CalendarDay[] = [];
 
-  // Previous month
+  // Previous Month
   for (let i = startDay; i > 0; i--) {
     const date = new Date(year, month, 1 - i);
 
@@ -34,7 +33,7 @@ export function getCalendarDays(currentMonth: Date): CalendarDay[] {
     });
   }
 
-  // Current month
+  // Current Month
   for (let day = 1; day <= daysInMonth; day++) {
     const date = new Date(year, month, day);
 
@@ -42,11 +41,14 @@ export function getCalendarDays(currentMonth: Date): CalendarDay[] {
       date,
       day,
       isCurrentMonth: true,
-      isToday: date.toDateString() === today.toDateString(),
+      isToday:
+        date.getDate() === today.getDate() &&
+        date.getMonth() === today.getMonth() &&
+        date.getFullYear() === today.getFullYear(),
     });
   }
 
-  // Next month
+  // Next Month
   while (days.length % 7 !== 0) {
     const nextDay = days.length - (startDay + daysInMonth) + 1;
 
@@ -70,14 +72,20 @@ export function nextMonth(date: Date) {
 export function previousMonth(date: Date) {
   return new Date(date.getFullYear(), date.getMonth() - 1, 1);
 }
-export function getDaysInMonth(year: number, month: number): number {
+
+export function getDaysInMonth(year: number, month: number) {
   return new Date(year, month + 1, 0).getDate();
 }
 
-export function getFirstDay(year: number, month: number): number {
+export function getFirstDay(year: number, month: number) {
   return new Date(year, month, 1).getDay();
 }
 
+// ✅ Local Date Formatter (No UTC Conversion)
 export function formatDate(date: Date): string {
-  return date.toISOString().split("T")[0];
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
 }

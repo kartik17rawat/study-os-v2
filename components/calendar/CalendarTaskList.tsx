@@ -9,7 +9,9 @@ interface Props {
 
 export default function CalendarTaskList({ tasks, selectedDate }: Props) {
   const selectedDateString = selectedDate
-    ? selectedDate.toISOString().split("T")[0]
+    ? `${selectedDate.getFullYear()}-${String(
+        selectedDate.getMonth() + 1
+      ).padStart(2, "0")}-${String(selectedDate.getDate()).padStart(2, "0")}`
     : "";
 
   const selectedTasks = tasks.filter(
@@ -17,8 +19,8 @@ export default function CalendarTaskList({ tasks, selectedDate }: Props) {
   );
 
   return (
-    <div className="bg-white rounded-xl border shadow p-5">
-      <h2 className="text-xl font-bold mb-4">
+    <div className="rounded-xl border bg-white p-5 shadow">
+      <h2 className="mb-4 text-xl font-bold">
         Tasks on {selectedDateString || "No Date Selected"}
       </h2>
 
@@ -27,7 +29,7 @@ export default function CalendarTaskList({ tasks, selectedDate }: Props) {
       ) : (
         <div className="space-y-3">
           {selectedTasks.map((task) => (
-            <div key={task._id} className="border rounded-lg p-3">
+            <div key={task._id} className="rounded-lg border p-3">
               <h3 className="font-semibold">{task.title}</h3>
 
               <p className="text-sm text-gray-500">{task.subject}</p>
@@ -35,7 +37,7 @@ export default function CalendarTaskList({ tasks, selectedDate }: Props) {
               <p className="text-sm">{task.chapter}</p>
 
               <span
-                className={`inline-block mt-2 px-2 py-1 rounded text-white ${
+                className={`mt-2 inline-block rounded px-2 py-1 text-white ${
                   task.status === "Completed" ? "bg-green-600" : "bg-orange-500"
                 }`}
               >

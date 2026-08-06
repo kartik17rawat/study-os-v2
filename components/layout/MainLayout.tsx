@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import Navbar from "@/components/layout/Navbar";
 
@@ -9,14 +9,18 @@ interface MainLayoutProps {
 }
 
 export default function MainLayout({ children }: MainLayoutProps) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
-    <div className="flex min-h-screen bg-gray-100">
-      <Sidebar />
+    <div className="min-h-screen flex bg-slate-100">
+      <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
-      <div className="flex-1 flex flex-col">
-        <Navbar />
+      <div className="flex-1 flex flex-col lg:ml-64">
+        <Navbar onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="flex-1 p-6">{children}</main>
+        <main className="flex-1 p-3 sm:p-5 lg:p-8 overflow-x-hidden">
+          {children}
+        </main>
       </div>
     </div>
   );
