@@ -31,7 +31,9 @@ export default function CalendarGrid({
 
       <div className="grid grid-cols-7 gap-3">
         {days.map((day) => {
-          const dateString = day.date.toISOString().split("T")[0];
+          const dateString = `${day.date.getFullYear()}-${String(
+            day.date.getMonth() + 1
+          ).padStart(2, "0")}-${String(day.date.getDate()).padStart(2, "0")}`;
 
           const dayTasks = tasks.filter(
             (task) => task.dueDate.split("T")[0] === dateString

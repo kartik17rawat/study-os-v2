@@ -28,7 +28,11 @@ export default function CalendarDay({
 
     onSelect(day.date);
 
-    const date = day.date.toISOString().split("T")[0];
+    const year = day.date.getFullYear();
+const month = String(day.date.getMonth() + 1).padStart(2, "0");
+const dayNumber = String(day.date.getDate()).padStart(2, "0");
+
+const date = `${year}-${month}-${dayNumber}`;
 
     console.log("Navigate to", `/calendar/${date}`);
 
