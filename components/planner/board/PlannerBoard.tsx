@@ -36,8 +36,8 @@ export default function PlannerBoard({ tasks, onToggle }: Props) {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div className="grid lg:grid-cols-2 gap-6">
-        <PlannerColumn title="📋 Pending" status="Pending" tasks={pending} />
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <PlannerColumn title="⏳ Pending" status="Pending" tasks={pending} />
 
         <PlannerColumn
           title="✅ Completed"

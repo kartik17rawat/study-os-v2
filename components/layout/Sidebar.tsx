@@ -19,12 +19,15 @@ const links = [
   { name: "History", href: "/history", icon: "🕒" },
 ];
 
-export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
+export default function Sidebar({
+  sidebarOpen,
+  setSidebarOpen,
+}: SidebarProps) {
   const pathname = usePathname();
 
   return (
     <>
-      {/* Mobile Overlay */}
+      {/* Overlay */}
       {sidebarOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/50 lg:hidden"
@@ -34,18 +37,23 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
 
       {/* Sidebar */}
       <aside
-        className={`
-          fixed top-0 left-0 z-50
-          h-screen w-64
-          bg-slate-900 text-white
-          shadow-2xl
-          transform transition-transform duration-300
+  className={`
+    fixed inset-y-0 left-0
+    z-50
+    w-64
+    bg-slate-900
+    text-white
+    shadow-2xl
+    transition-transform
+    duration-300
 
-          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-
-          lg:translate-x-0
-        `}
-      >
+    ${
+      sidebarOpen
+        ? "translate-x-0"
+        : "-translate-x-full lg:translate-x-0"
+    }
+  `}
+>
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-700 p-5">
           <h1 className="text-2xl font-bold">📚 Study OS</h1>
@@ -65,18 +73,13 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }: SidebarProps) {
               key={link.href}
               href={link.href}
               onClick={() => setSidebarOpen(false)}
-              className={`
-                flex items-center gap-3
-                rounded-xl
-                px-4
-                py-3
-                transition
-
-                ${pathname === link.href ? "bg-blue-600" : "hover:bg-slate-800"}
-              `}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 transition ${
+                pathname === link.href
+                  ? "bg-blue-600"
+                  : "hover:bg-slate-800"
+              }`}
             >
               <span className="text-xl">{link.icon}</span>
-
               <span>{link.name}</span>
             </Link>
           ))}

@@ -2,6 +2,7 @@
 
 import EmptyState from "@/components/common/EmptyState";
 import PlannerTaskCard from "./PlannerTaskCard";
+
 import { PlannerTask } from "@/types/planner";
 
 interface Props {
@@ -20,41 +21,35 @@ export default function PlannerTaskList({
   if (tasks.length === 0) {
     return (
       <EmptyState
-        title="No Tasks"
-        description="Create your first planner task."
+        title="No Planner Tasks"
+        description="Create your first study task."
       />
     );
   }
-
-  const groupedTasks = {
-    Physics: tasks.filter((task) => task.subject === "Physics"),
-    Chemistry: tasks.filter((task) => task.subject === "Chemistry"),
-    Maths: tasks.filter((task) => task.subject === "Maths"),
-  };
 
   const sections = [
     {
       key: "Physics",
       title: "⚛️ Physics",
-      color: "from-blue-500 to-indigo-600 border-blue-200",
-      tasks: groupedTasks.Physics,
+      color: "from-blue-500 to-indigo-600",
+      tasks: tasks.filter((t) => t.subject === "Physics"),
     },
     {
       key: "Chemistry",
       title: "🧪 Chemistry",
-      color: "from-green-500 to-emerald-600 border-green-200",
-      tasks: groupedTasks.Chemistry,
+      color: "from-green-500 to-emerald-600",
+      tasks: tasks.filter((t) => t.subject === "Chemistry"),
     },
     {
       key: "Maths",
       title: "📐 Mathematics",
-      color: "from-red-500 to-pink-600 border-red-200",
-      tasks: groupedTasks.Maths,
+      color: "from-red-500 to-pink-600",
+      tasks: tasks.filter((t) => t.subject === "Maths"),
     },
   ];
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {sections.map((section) => {
         if (section.tasks.length === 0) return null;
 
@@ -62,33 +57,29 @@ export default function PlannerTaskList({
 
         return (
           <div key={section.key}>
-            {/* Subject Header */}
-
             <div
-              className={`bg-gradient-to-r ${section.color} text-white rounded-2xl px-6 py-4 shadow-lg`}
+              className={`rounded-3xl bg-gradient-to-r ${section.color} p-5 text-white shadow-lg`}
             >
-              <div className="flex justify-between items-center">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 className="text-2xl font-bold">{section.title}</h2>
 
-                  <p className="text-white/80 text-sm mt-1">
+                  <p className="mt-1 text-white/80">
                     {section.tasks.length} Tasks
                   </p>
                 </div>
 
-                <div className="text-right">
+                <div className="rounded-2xl bg-white/20 px-5 py-3 text-center">
                   <div className="text-3xl font-bold">
                     {completed}/{section.tasks.length}
                   </div>
 
-                  <p className="text-white/80 text-sm">Completed</p>
+                  <p className="text-sm">Completed</p>
                 </div>
               </div>
             </div>
 
-            {/* Task Cards */}
-
-            <div className="mt-5 space-y-5">
+            <div className="mt-5 space-y-4">
               {section.tasks.map((task) => (
                 <PlannerTaskCard
                   key={task.id}

@@ -18,7 +18,6 @@ export default function PlannerStats({
   estimatedMinutes,
 }: Props) {
   const hours = Math.floor(estimatedMinutes / 60);
-
   const minutes = estimatedMinutes % 60;
 
   const stats = [
@@ -55,20 +54,24 @@ export default function PlannerStats({
   ];
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-5">
       {stats.map((stat) => (
         <Card
           key={stat.title}
-          className={`bg-gradient-to-br ${stat.color} text-white shadow-lg rounded-3xl hover:scale-[1.02] transition-all duration-300`}
+          className={`w-full bg-gradient-to-br ${stat.color} text-white rounded-3xl shadow-lg hover:shadow-xl transition-transform hover:scale-[1.02]`}
         >
-          <div className="flex justify-between items-start">
-            <div>
-              <p className="text-white/80 text-sm">{stat.title}</p>
+          <div className="flex items-center justify-between">
+            <div className="min-w-0">
+              <p className="text-sm opacity-90">{stat.title}</p>
 
-              <h2 className="text-3xl font-bold mt-3">{stat.value}</h2>
+              <h2 className="mt-2 text-3xl font-bold break-words">
+                {stat.value}
+              </h2>
             </div>
 
-            <div className="text-5xl">{stat.icon}</div>
+            <div className="text-5xl flex-shrink-0">
+              {stat.icon}
+            </div>
           </div>
         </Card>
       ))}

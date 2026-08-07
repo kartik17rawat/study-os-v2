@@ -4,13 +4,12 @@ import { useEffect, useState } from "react";
 
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
+
 import { PlannerTask } from "@/types/planner";
 
 interface Props {
   onSave: (task: PlannerTask) => void;
-
   editingTask?: PlannerTask | null;
-
   onCancelEdit?: () => void;
 }
 
@@ -19,20 +18,16 @@ export default function TaskEditor({
   editingTask,
   onCancelEdit,
 }: Props) {
-  const [subject, setSubject] = useState<PlannerTask["subject"]>("Physics");
+  const [subject, setSubject] =
+    useState<PlannerTask["subject"]>("Physics");
 
   const [chapter, setChapter] = useState("");
-
   const [topic, setTopic] = useState("");
-
   const [task, setTask] = useState("");
-
-  const [priority, setPriority] = useState<PlannerTask["priority"]>("Medium");
-
+  const [priority, setPriority] =
+    useState<PlannerTask["priority"]>("Medium");
   const [date, setDate] = useState("");
-
   const [minutes, setMinutes] = useState(60);
-
   const [notes, setNotes] = useState("");
 
   useEffect(() => {
@@ -66,48 +61,37 @@ export default function TaskEditor({
 
     onSave({
       id: editingTask?.id ?? crypto.randomUUID(),
-
       subject,
-
       chapter,
-
       topic,
-
       task,
-
       priority,
-
       date,
-
       estimatedMinutes: minutes,
-
       completed: editingTask?.completed ?? false,
-
       status: editingTask?.status ?? "Pending",
-
       notes,
-
       createdAt: editingTask?.createdAt ?? now,
-
       updatedAt: now,
     });
 
     clearForm();
-
     onCancelEdit?.();
   }
 
   return (
-    <div className="bg-white rounded-2xl border shadow-sm p-6 space-y-5">
+    <div className="rounded-3xl bg-white p-5 shadow-lg space-y-5">
       <h2 className="text-2xl font-bold">
         {editingTask ? "Edit Planner Task" : "Add Planner Task"}
       </h2>
 
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <select
-          className="border rounded-xl p-3"
           value={subject}
-          onChange={(e) => setSubject(e.target.value as PlannerTask["subject"])}
+          onChange={(e) =>
+            setSubject(e.target.value as PlannerTask["subject"])
+          }
+          className="w-full rounded-xl border p-3"
         >
           <option>Physics</option>
           <option>Chemistry</option>
@@ -133,11 +117,11 @@ export default function TaskEditor({
         />
 
         <select
-          className="border rounded-xl p-3"
           value={priority}
           onChange={(e) =>
             setPriority(e.target.value as PlannerTask["priority"])
           }
+          className="w-full rounded-xl border p-3"
         >
           <option>High</option>
           <option>Medium</option>
@@ -163,12 +147,15 @@ export default function TaskEditor({
         rows={4}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
-        className="w-full border rounded-xl p-4"
         placeholder="Notes"
+        className="w-full rounded-xl border p-4"
       />
 
-      <div className="flex gap-3">
-        <Button onClick={saveTask}>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button
+          onClick={saveTask}
+          className="w-full sm:w-auto"
+        >
           {editingTask ? "Update Task" : "Add Task"}
         </Button>
 
@@ -179,6 +166,7 @@ export default function TaskEditor({
               clearForm();
               onCancelEdit?.();
             }}
+            className="w-full sm:w-auto"
           >
             Cancel
           </Button>
